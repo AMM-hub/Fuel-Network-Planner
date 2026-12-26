@@ -9,8 +9,11 @@
         <a :href="updaUrl" target="_blank" rel="noopener noreferrer" class="btn">
           Open UPDA Portal ↗
         </a>
-        <button class="btn primary" type="button" :disabled="ingesting" @click="runIngest">
+        <button v-if="auth.canPlan.value" class="btn primary" type="button" :disabled="ingesting" @click="runIngest">
           {{ ingesting ? 'Ingesting…' : 'Ingest Public Feed' }}
+        </button>
+        <button v-else class="btn" type="button" @click="auth.openLoginModal()">
+          Sign in (Planner) to Ingest
         </button>
       </template>
     </UiPageHeader>
@@ -119,7 +122,8 @@
             <strong>Human Zoning Verification Gate (Append-Only Audit)</strong>
             <a :href="updaUrl" target="_blank" rel="noopener noreferrer" class="link">Check parcel on planning.bh ↗</a>
           </div>
-          <div class="review-form">
+          <div v-if="auth.canReviewZoning.value" class="review-form">
+            <div class="reviewer-id">Recording as <b>{{ auth.user.value?.display_name }}</b> (<span class="mono">{{ auth.user.value?.role }}</span>)</div>
             <select v-model="reviewForm.status" class="select" aria-label="Zoning status decision">
               <option>Unverified</option>
               <option>Shortlisted</option>
@@ -130,6 +134,14 @@
             <input v-model="reviewForm.notes" class="input" type="text" placeholder="Verification notes" />
             <button class="btn primary" type="button" @click="saveReview(sig.id)">Append Review</button>
           </div>
+          <UiStateBanner
+            v-else
+            variant="info"
+            title="Zoning Reviewer Role Required"
+            message="Only authenticated zoning_reviewer or admin accounts can append human zoning decisions."
+            action-label="Sign In"
+            @action="auth.openLoginModal()"
+          />
           <ul v-if="sig.zoning_review_history.length" class="audit">
             <li v-for="rv in sig.zoning_review_history" :key="rv.id">
               <UiStatusBadge :variant="zoningVariant(rv.status)">{{ rv.status }}</UiStatusBadge>
@@ -160,6 +172,7 @@ import UiStatusBadge from '~/components/ui/UiStatusBadge.vue'
 import type { LandSignalItem } from '~/types/api'
 
 const api = useFuelApi()
+const auth = useAuth()
 const signals = ref<LandSignalItem[]>([])
 const allSignalsCount = ref(0)
 const updaUrl = ref('https://planning.bh/en/')

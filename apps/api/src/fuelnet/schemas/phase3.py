@@ -116,7 +116,11 @@ class SaveScenarioRequest(BaseModel):
 class ZoningReviewRequest(BaseModel):
     status: ZONING_STATUS
     parcel_reference: str | None = Field(default=None, max_length=120)
-    reviewer_reference: str | None = Field(default="Planner Review", max_length=120)
+    reviewer_reference: str | None = Field(
+        default=None,
+        max_length=120,
+        description="Ignored server-side; reviewer identity is derived strictly from the authenticated token.",
+    )
     official_reference_url: str | None = Field(default=None, max_length=500)
     notes: str | None = Field(default=None, max_length=1000)
 
@@ -133,6 +137,7 @@ class ZoningReviewItem(BaseModel):
     status: str
     parcel_reference: str | None
     reviewer_reference: str | None
+    reviewed_by_user_id: str | None = None
     official_reference_url: str | None
     reviewed_at: str | None
     notes: str | None

@@ -13,6 +13,7 @@ from fuelnet.api.v1.helpers import build_meta
 from fuelnet.config.settings import get_settings
 from fuelnet.domain.geography.road_graph import DirectedRoadGraph
 from fuelnet.repositories.db import get_db
+from fuelnet.security.auth import AuthenticatedUser, get_optional_user, require_roles
 from fuelnet.schemas.phase3 import (
     ExactDispatchDetailResponse,
     ExactDispatchQueuedResponse,
@@ -62,6 +63,7 @@ def _load_zoning_history(db: Session, *, scenario_id: str | None = None, signal_
                 status,
                 parcel_reference,
                 reviewer_reference,
+                reviewed_by_user_id::text AS reviewed_by_user_id,
                 official_reference_url,
                 reviewed_at,
                 notes,
@@ -79,6 +81,7 @@ def _load_zoning_history(db: Session, *, scenario_id: str | None = None, signal_
             "status": r["status"],
             "parcel_reference": r["parcel_reference"],
             "reviewer_reference": r["reviewer_reference"],
+            "reviewed_by_user_id": r["reviewed_by_user_id"],
             "official_reference_url": r["official_reference_url"],
             "reviewed_at": r["reviewed_at"].isoformat() if r["reviewed_at"] else None,
             "notes": r["notes"],
@@ -160,9 +163,22 @@ def _persist_scenario(
 def simulate_what_if(
     payload: WhatIfRequest,
     request: Request,
+    current_user: AuthenticatedUser | None = Depends(get_optional_user),
     db: Session = Depends(get_db),
 ) -> WhatIfResponse:
     settings = get_settings()
+    if payload.model_options.save_scenario:
+        if current_user is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Authentication required to save a scenario.",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        if current_user.role not in ("planner", "admin"):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f"Role '{current_user.role}' cannot save scenarios; requires 'planner' or 'admin'.",
+            )
     graph, cache = _get_graph_and_cache(request, db, payload.scenario_id)
     req_dict = payload.model_dump()
     sim = run_what_if_simulation(db, graph, cache, req_dict, upda_portal_url=settings.upda_portal_url)
@@ -195,6 +211,7 @@ def simulate_what_if(
 def save_scenario(
     payload: SaveScenarioRequest,
     request: Request,
+    current_user: AuthenticatedUser = Depends(require_roles("planner", "admin")),
     db: Session = Depends(get_db),
 ) -> ScenarioSavedResponse:
     settings = get_settings()
@@ -408,9 +425,10 @@ def get_scenario_detail(scenario_id: str, db: Session = Depends(get_db)) -> Scen
 def review_scenario_zoning(
     scenario_id: str,
     payload: ZoningReviewRequest,
+    current_user: AuthenticatedUser = Depends(require_roles("zoning_reviewer", "admin")),
     db: Session = Depends(get_db),
 ) -> ZoningReviewResponse:
-    """Append-only human zoning review entry for a saved scenario (Adjustment #4)."""
+    """Append-only human zoning review entry for a saved scenario (identity strictly server-derived)."""
     try:
         uuid.UUID(scenario_id)
     except ValueError as exc:
@@ -423,17 +441,18 @@ def review_scenario_zoning(
     if not exists:
         raise HTTPException(status_code=404, detail=f"Scenario '{scenario_id}' not found")
 
+    # Anti-spoofing: ignore client-supplied reviewer_reference; bind verified user identity.
     review_id = uuid.uuid4()
     db.execute(
         text(
             """
             INSERT INTO fnp.zoning_reviews (
                 id, scenario_id, parcel_reference, status,
-                reviewer_reference, official_reference_url, reviewed_at, notes
+                reviewer_reference, reviewed_by_user_id, official_reference_url, reviewed_at, notes
             )
             VALUES (
                 :id, CAST(:sid AS uuid), :parcel, :status,
-                :reviewer, :url, NOW(), :notes
+                :reviewer, CAST(:uid AS uuid), :url, NOW(), :notes
             )
             """
         ),
@@ -442,7 +461,8 @@ def review_scenario_zoning(
             "sid": scenario_id,
             "parcel": payload.parcel_reference,
             "status": payload.status,
-            "reviewer": payload.reviewer_reference,
+            "reviewer": current_user.audit_label,
+            "uid": current_user.id,
             "url": payload.official_reference_url,
             "notes": payload.notes,
         },
@@ -458,7 +478,11 @@ def review_scenario_zoning(
 
 
 @router.post("/scenarios/{scenario_id}/exact-dispatch", status_code=status.HTTP_202_ACCEPTED, response_model=ExactDispatchQueuedResponse)
-def queue_scenario_exact_dispatch(scenario_id: str, db: Session = Depends(get_db)) -> ExactDispatchQueuedResponse:
+def queue_scenario_exact_dispatch(
+    scenario_id: str,
+    current_user: AuthenticatedUser = Depends(require_roles("planner", "admin")),
+    db: Session = Depends(get_db),
+) -> ExactDispatchQueuedResponse:
     """Enqueue scenario-scoped OR-Tools comparison (ZERO writes to fnp.stations per Adjustment #1)."""
     settings = get_settings()
     try:

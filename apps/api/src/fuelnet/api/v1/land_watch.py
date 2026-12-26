@@ -13,6 +13,7 @@ from fuelnet.api.v1.helpers import build_meta
 from fuelnet.api.v1.simulations import _load_zoning_history
 from fuelnet.config.settings import get_settings
 from fuelnet.repositories.db import get_db
+from fuelnet.security.auth import AuthenticatedUser, require_roles
 from fuelnet.schemas.phase3 import (
     LandSignalsResponse,
     LandWatchIngestRequest,
@@ -126,6 +127,7 @@ def list_land_signals(
 def ingest_land_signals(
     payload: LandWatchIngestRequest,
     request: Request,
+    current_user: AuthenticatedUser = Depends(require_roles("planner", "admin")),
     db: Session = Depends(get_db),
 ) -> LandWatchIngestResponse:
     settings = get_settings()
@@ -167,9 +169,10 @@ def ingest_land_signals(
 def review_signal_zoning(
     signal_id: str,
     payload: ZoningReviewRequest,
+    current_user: AuthenticatedUser = Depends(require_roles("zoning_reviewer", "admin")),
     db: Session = Depends(get_db),
 ) -> ZoningReviewResponse:
-    """Append-only human zoning review entry for a Land Signal (Adjustment #4)."""
+    """Append-only human zoning review entry for a Land Signal (identity strictly server-derived)."""
     try:
         uuid.UUID(signal_id)
     except ValueError as exc:
@@ -182,16 +185,17 @@ def review_signal_zoning(
     if not exists:
         raise HTTPException(status_code=404, detail=f"Land signal '{signal_id}' not found")
 
+    # Anti-spoofing: ignore any client-supplied reviewer_reference; derive from verified token.
     db.execute(
         text(
             """
             INSERT INTO fnp.zoning_reviews (
                 id, signal_id, parcel_reference, status,
-                reviewer_reference, official_reference_url, reviewed_at, notes
+                reviewer_reference, reviewed_by_user_id, official_reference_url, reviewed_at, notes
             )
             VALUES (
                 :id, CAST(:sid AS uuid), :parcel, :status,
-                :reviewer, :url, NOW(), :notes
+                :reviewer, CAST(:uid AS uuid), :url, NOW(), :notes
             )
             """
         ),
@@ -200,7 +204,8 @@ def review_signal_zoning(
             "sid": signal_id,
             "parcel": payload.parcel_reference,
             "status": payload.status,
-            "reviewer": payload.reviewer_reference,
+            "reviewer": current_user.audit_label,
+            "uid": current_user.id,
             "url": payload.official_reference_url,
             "notes": payload.notes,
         },

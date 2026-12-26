@@ -28,6 +28,7 @@ function isAbortError(err: unknown): boolean {
 
 export function useFuelApi() {
   const config = useRuntimeConfig()
+  const auth = useAuth()
   const base = (config.public.apiBase as string).replace(/\/+$/, '')
 
   let loadAbort: AbortController | null = null
@@ -127,6 +128,7 @@ export function useFuelApi() {
   }): Promise<{ run_id: string; job_id: string; status: string }> {
     return await $fetch(`${base}/api/v1/dispatch/runs`, {
       method: 'POST',
+      headers: auth.authHeaders(),
       body: {
         plan_date: payload.plan_date,
         planning_horizon_hours: payload.planning_horizon_hours,
@@ -153,6 +155,7 @@ export function useFuelApi() {
     try {
       return await $fetch<WhatIfResponse>(`${base}/api/v1/simulations/what-if`, {
         method: 'POST',
+        headers: auth.authHeaders(),
         body: payload,
         signal: whatIfAbort.signal,
       })
@@ -165,6 +168,7 @@ export function useFuelApi() {
   async function saveWhatIfScenario(scenarioName: string, req: WhatIfRequestPayload) {
     return await $fetch<{ id: string; scenario_name: string; current_zoning_status: string }>(`${base}/api/v1/simulations/scenarios`, {
       method: 'POST',
+      headers: auth.authHeaders(),
       body: { scenario_name: scenarioName, request: req },
     })
   }
@@ -192,6 +196,7 @@ export function useFuelApi() {
   }): Promise<{ current_zoning_status: string; zoning_review_history: ZoningReviewItem[] }> {
     return await $fetch(`${base}/api/v1/simulations/scenarios/${encodeURIComponent(scenarioId)}/zoning`, {
       method: 'PATCH',
+      headers: auth.authHeaders(),
       body,
     })
   }
@@ -199,6 +204,7 @@ export function useFuelApi() {
   async function queueScenarioExactDispatch(scenarioId: string) {
     return await $fetch<{ comparison_id: string; status: string }>(`${base}/api/v1/simulations/scenarios/${encodeURIComponent(scenarioId)}/exact-dispatch`, {
       method: 'POST',
+      headers: auth.authHeaders(),
     })
   }
 
@@ -224,6 +230,7 @@ export function useFuelApi() {
   async function triggerLandWatchIngest(): Promise<{ result: Record<string, unknown> }> {
     return await $fetch(`${base}/api/v1/land-signals/ingest`, {
       method: 'POST',
+      headers: auth.authHeaders(),
       body: { run_async: false },
     })
   }
@@ -237,6 +244,7 @@ export function useFuelApi() {
   }): Promise<{ current_zoning_status: string; zoning_review_history: ZoningReviewItem[] }> {
     return await $fetch(`${base}/api/v1/land-signals/${encodeURIComponent(signalId)}/zoning`, {
       method: 'PATCH',
+      headers: auth.authHeaders(),
       body,
     })
   }

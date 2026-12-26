@@ -128,8 +128,12 @@ def test_underserved_growth_zone_full_pipeline_acceptance(api_client, db_session
         assert wib["tanker_impact"]["estimation_method"] == "FAST_MARGINAL_ROUTE_ESTIMATE"
         assert wib["queue_relief"]["new_station"]["peak_utilization_pct"] >= 0.0
 
+        # Authenticate as admin for protected mutations (ingest, save scenario, zoning review)
+        tok = api_client.post("/api/v1/auth/login", json={"username": "admin", "password": "admin123"}).json()["access_token"]
+        admin_h = {"Authorization": f"Bearer {tok}"}
+
         # 5. Land Watch grounded intelligence
-        ing = api_client.post("/api/v1/land-signals/ingest", json={"run_async": False})
+        ing = api_client.post("/api/v1/land-signals/ingest", headers=admin_h, json={"run_async": False})
         assert ing.status_code == 200
         assert ing.json()["result"]["signals_validated"] == 6
         ls = api_client.get("/api/v1/land-signals")
@@ -140,6 +144,7 @@ def test_underserved_growth_zone_full_pipeline_acceptance(api_client, db_session
         # 6. Immutable Saved Scenario + Append-Only Human Zoning Gate
         saved = api_client.post(
             "/api/v1/simulations/scenarios",
+            headers=admin_h,
             json={"scenario_name": f"Acceptance Growth Zone {top_cell_code}", "request": wi_req},
         )
         assert saved.status_code == 201
@@ -147,11 +152,13 @@ def test_underserved_growth_zone_full_pipeline_acceptance(api_client, db_session
 
         r1 = api_client.patch(
             f"/api/v1/simulations/scenarios/{scen_id}/zoning",
+            headers=admin_h,
             json={"status": "Shortlisted", "parcel_reference": "GZ-101", "notes": "Acceptance review 1."},
         )
         assert r1.status_code == 200
         r2 = api_client.patch(
             f"/api/v1/simulations/scenarios/{scen_id}/zoning",
+            headers=admin_h,
             json={"status": "Zoning Compatible", "parcel_reference": "GZ-101", "notes": "Acceptance review 2."},
         )
         assert r2.status_code == 200

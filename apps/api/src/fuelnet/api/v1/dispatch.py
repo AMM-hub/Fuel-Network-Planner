@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from fuelnet.api.v1.helpers import build_meta
 from fuelnet.config.settings import get_settings
 from fuelnet.repositories.db import get_db
+from fuelnet.security.auth import AuthenticatedUser, require_roles
 from fuelnet.schemas.phase2 import (
     DispatchRunDetailResponse,
     DispatchRunListResponse,
@@ -24,7 +25,11 @@ router = APIRouter(prefix="/dispatch", tags=["dispatch"])
 
 
 @router.post("/runs", status_code=status.HTTP_202_ACCEPTED, response_model=DispatchRunQueuedResponse)
-def submit_dispatch_run(payload: DispatchRunRequest, db: Session = Depends(get_db)) -> DispatchRunQueuedResponse:
+def submit_dispatch_run(
+    payload: DispatchRunRequest,
+    current_user: AuthenticatedUser = Depends(require_roles("planner", "admin")),
+    db: Session = Depends(get_db),
+) -> DispatchRunQueuedResponse:
     settings = get_settings()
     sid = payload.scenario_id or settings.default_scenario_id
     run_id = uuid.uuid4()
@@ -38,6 +43,7 @@ def submit_dispatch_run(payload: DispatchRunRequest, db: Session = Depends(get_d
         "peak_penalty_enabled": payload.solver.peak_penalty_enabled,
         "urban_congestion_multiplier": payload.solver.urban_congestion_multiplier,
         "allow_noncritical_dropped_deliveries": payload.allow_noncritical_dropped_deliveries,
+        "requested_by": current_user.audit_label,
         "model_version": CVRPTW_MODEL_VERSION,
         "estimate": True,
         "baseline": "SYNTHETIC",

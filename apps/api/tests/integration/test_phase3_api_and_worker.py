@@ -112,11 +112,17 @@ def test_what_if_onshore_conservation_operating_hours_and_offshore_rejection(api
 
 
 def test_scenarios_compare_append_only_zoning_and_exact_dispatch_without_station_pollution(api_client, db_session):
+    p_tok = api_client.post("/api/v1/auth/login", json={"username": "planner", "password": "planner123"}).json()["access_token"]
+    r_tok = api_client.post("/api/v1/auth/login", json={"username": "reviewer", "password": "reviewer123"}).json()["access_token"]
+    planner_h = {"Authorization": f"Bearer {p_tok}"}
+    reviewer_h = {"Authorization": f"Bearer {r_tok}"}
+
     created_ids: list[str] = []
     try:
         # Save 2 immutable scenarios
         s1 = api_client.post(
             "/api/v1/simulations/scenarios",
+            headers=planner_h,
             json={"scenario_name": "Pytest Scenario A (6 gas bays)", "request": _sample_onshore_request(gas_servers=6)},
         )
         assert s1.status_code == 201
@@ -125,6 +131,7 @@ def test_scenarios_compare_append_only_zoning_and_exact_dispatch_without_station
 
         s2 = api_client.post(
             "/api/v1/simulations/scenarios",
+            headers=planner_h,
             json={"scenario_name": "Pytest Scenario B (4 gas bays)", "request": _sample_onshore_request(gas_servers=4)},
         )
         assert s2.status_code == 201
@@ -141,6 +148,7 @@ def test_scenarios_compare_append_only_zoning_and_exact_dispatch_without_station
         # Append-only zoning review audit trail (Initial Unverified + 2 human transitions = 3 rows)
         z1 = api_client.patch(
             f"/api/v1/simulations/scenarios/{id1}/zoning",
+            headers=reviewer_h,
             json={
                 "status": "Shortlisted",
                 "parcel_reference": "BLK-410-P1",
@@ -151,6 +159,7 @@ def test_scenarios_compare_append_only_zoning_and_exact_dispatch_without_station
         assert z1.status_code == 200
         z2 = api_client.patch(
             f"/api/v1/simulations/scenarios/{id1}/zoning",
+            headers=reviewer_h,
             json={
                 "status": "Zoning Compatible",
                 "parcel_reference": "BLK-410-P1",
@@ -171,7 +180,7 @@ def test_scenarios_compare_append_only_zoning_and_exact_dispatch_without_station
         station_count_before = db_session.execute(text("SELECT COUNT(*) FROM fnp.stations")).scalar_one()
         assert station_count_before == 24
 
-        q_res = api_client.post(f"/api/v1/simulations/scenarios/{id1}/exact-dispatch")
+        q_res = api_client.post(f"/api/v1/simulations/scenarios/{id1}/exact-dispatch", headers=planner_h)
         assert q_res.status_code == 202
         job_id = q_res.json()["job_id"]
 
@@ -234,7 +243,9 @@ def test_scenarios_compare_append_only_zoning_and_exact_dispatch_without_station
 
 
 def test_land_watch_ingest_and_append_only_zoning(api_client, db_session):
-    ing = api_client.post("/api/v1/land-signals/ingest", json={"run_async": False})
+    a_tok = api_client.post("/api/v1/auth/login", json={"username": "admin", "password": "admin123"}).json()["access_token"]
+    admin_h = {"Authorization": f"Bearer {a_tok}"}
+    ing = api_client.post("/api/v1/land-signals/ingest", headers=admin_h, json={"run_async": False})
     assert ing.status_code == 200
     res = ing.json()["result"]
     assert res["articles_ingested"] == 6
@@ -259,11 +270,13 @@ def test_land_watch_ingest_and_append_only_zoning(api_client, db_session):
     try:
         r1 = api_client.patch(
             f"/api/v1/land-signals/{sig_id}/zoning",
+            headers=admin_h,
             json={"status": "Shortlisted", "reviewer_reference": "Pytest Planner", "notes": "First review."},
         )
         assert r1.status_code == 200
         r2 = api_client.patch(
             f"/api/v1/land-signals/{sig_id}/zoning",
+            headers=admin_h,
             json={"status": "Restricted", "reviewer_reference": "Pytest Planner", "notes": "Zoning buffer restriction."},
         )
         assert r2.status_code == 200

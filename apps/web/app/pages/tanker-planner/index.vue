@@ -49,8 +49,17 @@
       </div>
       <div class="dispatch-cta">
         <span class="solver-note">Status <b>FEASIBLE</b> ≠ globally optimal.</span>
-        <button class="btn primary" type="button" :disabled="runningDispatch" @click="launchDispatch">
+        <button
+          v-if="auth.canPlan.value"
+          class="btn primary"
+          type="button"
+          :disabled="runningDispatch"
+          @click="launchDispatch"
+        >
           {{ runningDispatch ? `Optimizing via worker… (${dispatchElapsedSec}s)` : 'Run Tanker Optimization' }}
+        </button>
+        <button v-else class="btn" type="button" @click="auth.openLoginModal()">
+          Sign in (Planner) to Run Dispatch
         </button>
       </div>
     </section>
@@ -243,6 +252,7 @@ import type {
 import { attachChartResize, CHART_AXIS_LABEL, CHART_COLORS, CHART_SPLIT_LINE, CHART_TOOLTIP } from '~/utils/chartTheme'
 
 const api = useFuelApi()
+const auth = useAuth()
 const alerts = ref<InventoryAlertsResponse | null>(null)
 const selectedAlert = ref<InventoryAlertItem | null>(null)
 const alertFilter = ref('ALL')

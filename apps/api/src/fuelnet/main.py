@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from fuelnet.api.v1 import advisor, coverage, dispatch, inventory, land_watch, network, simulations, stations
+from fuelnet.api.v1 import advisor, auth, coverage, dispatch, inventory, land_watch, network, simulations, stations
 from fuelnet.config.logging import configure_logging
 from fuelnet.config.settings import get_settings
 from fuelnet.domain.geography.road_graph import DirectedRoadGraph
@@ -122,6 +122,7 @@ def create_app() -> FastAPI:
             road_graph=graph_meta,
         )
 
+    app.include_router(auth.router, prefix="/api/v1")
     app.include_router(network.router, prefix="/api/v1")
     app.include_router(coverage.router, prefix="/api/v1")
     app.include_router(advisor.router, prefix="/api/v1")

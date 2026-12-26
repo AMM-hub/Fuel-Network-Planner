@@ -119,8 +119,13 @@ def test_dispatch_async_enqueue_worker_solve_and_retrieve(api_client, db_session
     db_session.execute(text("DELETE FROM fnp.jobs WHERE status = 'QUEUED'"))
     db_session.commit()
 
+    # Authenticate as planner before submitting a dispatch optimization job
+    tok = api_client.post("/api/v1/auth/login", json={"username": "planner", "password": "planner123"}).json()["access_token"]
+    planner_headers = {"Authorization": f"Bearer {tok}"}
+
     resp = api_client.post(
         "/api/v1/dispatch/runs",
+        headers=planner_headers,
         json={
             "plan_date": "2026-04-05",
             "depot_code": "DEPOT-01",

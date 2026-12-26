@@ -47,6 +47,8 @@ class Settings(BaseSettings):
     llm_model: str = "deepseek-chat"
     llm_timeout_seconds: float = 20.0
     upda_portal_url: str = "https://planning.bh/en/"
+    auth_secret_key: str = "fuelnet-dev-change-me-in-prod"
+    auth_token_ttl_minutes: int = 480
 
     @field_validator("data_dir", mode="before")
     @classmethod

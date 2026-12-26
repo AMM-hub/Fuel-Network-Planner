@@ -21,6 +21,17 @@ function attachErrorGuards(page: Page) {
   }
 }
 
+async function signInAs(page: Page, username: string, password: string) {
+  await page.getByRole('button', { name: 'Sign In', exact: true }).first().click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  await dialog.getByPlaceholder('e.g. planner').fill(username)
+  await dialog.getByPlaceholder('Password').fill(password)
+  await dialog.getByRole('button', { name: 'Sign In' }).click()
+  await expect(dialog).toBeHidden({ timeout: 10_000 })
+  await expect(page.locator('.user-pill', { hasText: username })).toBeVisible({ timeout: 10_000 })
+}
+
 test.describe.serial('Fuel Network Planner — Full 5-Route E2E', () => {
   test.afterAll(() => {
     // Guard #3: clean up E2E-created scenarios, zoning reviews, and dispatch runs so live demo DB stays clean.
@@ -102,6 +113,9 @@ with eng.begin() as conn:
     await expect(page.getByText('ESTIMATE · SYNTHETIC BASELINE')).toBeVisible()
     await expect(page.getByText('Tanker Replenishment Planner')).toBeVisible()
     await expect(page.getByText(/Critical \(<12h TTS\)/i)).toBeVisible({ timeout: 15_000 })
+    // Guest sees role-gate button instead of mutating dispatch CTA
+    await expect(page.getByRole('button', { name: /Sign in \(Planner\) to Run Dispatch/i })).toBeVisible()
+    await signInAs(page, 'admin', 'admin123')
 
     await page.getByRole('button', { name: 'Run Tanker Optimization' }).click()
     await expect(page.getByText('Audit: PASS')).toBeVisible({ timeout: 30_000 })
@@ -121,6 +135,7 @@ with eng.begin() as conn:
     await page.getByRole('button', { name: 'Run at Coordinates' }).click()
     await expect(page.getByText(/Snapped:/i)).toBeVisible({ timeout: 15_000 })
     await expect(page.getByText('FAST_MARGINAL_ROUTE_ESTIMATE')).toBeVisible()
+    await signInAs(page, 'admin', 'admin123')
 
     // Save E2E Scenario A
     await page.getByPlaceholder(/Scenario name/i).fill('E2E Scenario A')
@@ -159,6 +174,7 @@ with eng.begin() as conn:
     await page.goto('/land-watch', { waitUntil: 'networkidle' })
     await expect(page.getByText('ESTIMATE · SYNTHETIC BASELINE')).toBeVisible()
     await expect(page.getByText('Land & Growth Watch')).toBeVisible()
+    await signInAs(page, 'admin', 'admin123')
 
     await page.getByRole('button', { name: 'Ingest Public Feed' }).click()
     await expect(page.getByText(/Ingested 6 articles · Validated 6/i)).toBeVisible({ timeout: 15_000 })

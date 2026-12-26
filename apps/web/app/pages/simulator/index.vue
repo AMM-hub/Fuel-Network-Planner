@@ -134,8 +134,11 @@
 
         <div class="save-box">
           <input v-model="scenarioName" class="input" type="text" placeholder="Scenario name (e.g. Tubli 6+2)" aria-label="Scenario name" />
-          <button class="btn primary" type="button" :disabled="saving || !sim || sim.status !== 'COMPLETED'" @click="saveScenario">
+          <button v-if="auth.canPlan.value" class="btn primary" type="button" :disabled="saving || !sim || sim.status !== 'COMPLETED'" @click="saveScenario">
             {{ saving ? 'Saving…' : 'Save Scenario' }}
+          </button>
+          <button v-else class="btn" type="button" @click="auth.openLoginModal()">
+            Sign In to Save
           </button>
         </div>
         <div v-if="statusMsg" class="msg">{{ statusMsg }}</div>
@@ -180,8 +183,11 @@
             <dt>Fleet Util Δ</dt><dd class="mono num">+{{ sim.tanker_impact.fleet_utilization_delta_pct }}%</dd>
           </dl>
           <div v-if="activeSavedId" class="exact-wrap">
-            <button class="btn" type="button" :disabled="runningExact" @click="triggerExactDispatch">
+            <button v-if="auth.canPlan.value" class="btn" type="button" :disabled="runningExact" @click="triggerExactDispatch">
               {{ runningExact ? `Solving OR-Tools… (${exactElapsedSec}s)` : 'Run Exact OR-Tools Comparison' }}
+            </button>
+            <button v-else class="btn" type="button" @click="auth.openLoginModal()">
+              Sign in (Planner) for Exact OR-Tools
             </button>
             <div v-if="exactComp" class="exact-box mono" :class="{ failed: exactComp.status === 'FAILED' }">
               Status: {{ exactComp.status }} ({{ exactComp.solver_status || 'pending' }})
@@ -277,7 +283,8 @@
           <h3>Human Zoning Gate (Append-Only Audit)</h3>
           <UiStatusBadge :variant="zoningVariant(activeZoningStatus)">{{ activeZoningStatus }}</UiStatusBadge>
         </div>
-        <div class="zoning-form">
+        <div v-if="auth.canReviewZoning.value" class="zoning-form">
+          <div class="small-note">Recording as <b>{{ auth.user.value?.display_name }}</b> (<span class="mono">{{ auth.user.value?.role }}</span>) — server-verified identity.</div>
           <select v-model="zoningForm.status" class="select" aria-label="Zoning status">
             <option>Unverified</option>
             <option>Zoning Compatible</option>
@@ -288,6 +295,14 @@
           <input v-model="zoningForm.notes" class="input z-notes" type="text" placeholder="Reviewer notes" />
           <button class="btn primary" type="button" @click="submitZoning">Record Review</button>
         </div>
+        <UiStateBanner
+          v-else
+          variant="info"
+          title="Zoning Reviewer Role Required"
+          message="Sign in as reviewer or admin to append a verified human zoning decision."
+          action-label="Sign In"
+          @action="auth.openLoginModal()"
+        />
         <ul class="audit-list">
           <li v-for="rv in activeZoningHistory" :key="rv.id">
             <UiStatusBadge :variant="zoningVariant(rv.status)">{{ rv.status }}</UiStatusBadge>
@@ -347,6 +362,7 @@ const BAHRAIN_BOUNDS: LngLatBoundsLike = [
 ]
 
 const api = useFuelApi()
+const auth = useAuth()
 const mapEl = ref<HTMLElement | null>(null)
 const shiftChartEl = ref<HTMLElement | null>(null)
 let map: MlMap | null = null

@@ -114,6 +114,16 @@
           <button class="btn sm" type="button" @click="showAssumptions = true">
             Model Assumptions
           </button>
+          <template v-if="auth.user.value">
+            <span class="user-pill" :title="`Signed in as ${auth.user.value.display_name}`">
+              <b class="mono">{{ auth.user.value.username }}</b>
+              <span class="role-tag">{{ auth.user.value.role }}</span>
+            </span>
+            <button class="btn sm" type="button" @click="auth.logout()">Sign Out</button>
+          </template>
+          <button v-else class="btn sm primary" type="button" @click="auth.openLoginModal()">
+            Sign In
+          </button>
         </div>
       </header>
 
@@ -128,14 +138,20 @@
     </div>
 
     <SharedAssumptionsDrawer :open="showAssumptions" @close="showAssumptions = false" />
+    <SharedAuthLoginModal />
   </div>
 </template>
 
 <script setup lang="ts">
 const route = useRoute()
+const auth = useAuth()
 const showAssumptions = ref(false)
 const sidebarCollapsed = ref(false)
 const mobileNavOpen = ref(false)
+
+onMounted(() => {
+  auth.refreshMe()
+})
 
 const navGroups = [
   {
@@ -498,6 +514,30 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   z-index: calc(var(--z-drawer) - 1);
 }
 
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 11px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.role-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand);
+  background: var(--brand-soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
 @media (max-width: 1023px) {
   .desktop-only {
     display: none;
@@ -535,6 +575,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   }
   .topbar-right {
     width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
     justify-content: space-between;
   }
   .estimate-badge {
