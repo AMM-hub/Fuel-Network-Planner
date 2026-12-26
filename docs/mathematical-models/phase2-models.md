@@ -13,10 +13,17 @@
 - Utility: `w_ij = A_j^α · exp(-β · t_ij)`, with configurable synthetic outside option `w_i0 ≥ 0` (no competitor station locations imported).
 - Enforces conservation `V_new = V_cannibalized + V_net_new` within `1e-6` relative error. Setting `w_i0 = 0` yields `V_net_new = 0`.
 
-## 3. Lightweight Synthetic Economics (`economics-1.0.0`, `AD-003`) & Advisor (`advisor-1.0.0`)
-- `NPV = Σ_{t=1..T} NetCashFlow_t / (1 + r)^t - CAPEX` (`ESTIMATE`, BHD).
+## 3. Calibrated Synthetic Economics (`economics-1.1.0`, `AD-003`) & SLA-Gated Advisor (`advisor-1.0.0`)
+- `NPV = Σ_{t=1..T} NetCashFlow_t / (1 + r)^t - CAPEX` (`ESTIMATE`, BHD, `r = 8%`, `T = 10 yrs`).
 - Option C NPV uses **strictly** net-new captured litres (`V_net_new`), excluding cannibalized volume.
-- Options A (Ops Fix) and B (Site Expansion) expose queue-relief efficiency (`peak_util_drop_pct / 100k BHD`, `wait_min_reduced / 100k BHD`, `unstable_hours_eliminated`).
+- **Calibrated GCC/Bahrain Forecourt Cost & Margin Benchmarks (modular leased-land basis, excluding freehold land speculation):**
+  - `OPERATIONAL_FIX`: `18,000` BHD CAPEX · `12,000` opex · `2,500` maint/yr
+  - `SITE_EXPANSION`: `135,000` BHD CAPEX · `18,000` opex · `6,000` maint/yr
+  - `NEW_STATION`: `360,000` BHD CAPEX · `42,000` opex · `10,000` maint/yr
+  - **Blended Contribution Margin (`0.045 BHD/L`):** `0.018 BHD/L` retail fuel margin + `0.027 BHD/L` ancillary non-fuel contribution (C-store, coffee, car-wash, ATM lease ≈ `1.08 BHD` per `40 L` fill-up).
+  - **Break-Even Net-New Volume:** `annual_hurdle / (52 · margin)` where `annual_hurdle = opex + maint + CAPEX / PV_factor` → **`~45,150 L/wk`** for a new modular station (~`67%` of network average station volume, vs `192,605 L/wk` under the uncalibrated `0.022 BHD/L` fuel-only / `680k` CAPEX placeholder).
+- **Service-Level Target Gate:** An intervention is only recommended for an overloaded station if post-intervention peak `ρ ≤ 85%`, `unstable_hours == 0`, and `peak_wait_min ≤ 10.0 min` (configurable via `target_max_utilization` and `target_max_wait_minutes`). For `SYN-001`, `OPERATIONAL_FIX` leaves `98.2%` / `~89 min` (`FAIL`) so the advisor recommends **`SITE_EXPANSION`** (`77.0%` / `~2.9 min`, `PASS`).
+- Options A and B also expose queue-relief efficiency (`peak_util_drop_pct / 100k BHD`, `wait_min_reduced / 100k BHD`, `unstable_hours_eliminated`).
 
 ## 4. Inventory Forecasting (`forecast-1.0.0`) & Multi-Trip Multi-Compartment CVRPTW (`cvrptw-1.0.0`, `AD-004`, `AD-007`)
 - Hourly burn-down: `I_{t+1} = clamp(I_t - B_t + D_t, 0, SafeFillCapacity)`.

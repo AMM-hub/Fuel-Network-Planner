@@ -2,7 +2,7 @@
 
 Brand-neutral, deterministic, synthetic-baseline geospatial decision-support platform for Bahrain fuel networks.
 
-> **Governance notice:** Every station, sales record, tank level, and fleet asset is **100% synthetic** (`ESTIMATE · SYNTHETIC BASELINE`). Bahrain drivable road geometry comes from OpenStreetMap (`© OpenStreetMap contributors`, ODbL 1.0) with **zero real fuel-station POIs imported**.
+> **Governance notice:** Every station, sales record, tank level, and fleet asset is **100% synthetic** (`ESTIMATE · SYNTHETIC BASELINE`). Bahrain land coastlines (`geoBoundaries gbOpen BHR ADM1`) and drivable road geometry come from OpenStreetMap (`© OpenStreetMap contributors`, ODbL 1.0) with **zero real fuel-station POIs imported**. Source code is MIT-licensed; see [`LICENSE`](LICENSE) for code and ODbL 1.0 open-data notices.
 
 ---
 
@@ -125,6 +125,17 @@ docker compose --env-file .env -f infra/compose/docker-compose.yml exec api \
 | `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Optional OpenAI-compatible summarizer for Land Watch (falls back cleanly to `DETERMINISTIC_EXTRACTIVE` when unset) |
 | `WORKER_MAX_ATTEMPTS`, `WORKER_LOCK_TIMEOUT_SECONDS`, `WORKER_BACKOFF_BASE_SECONDS` | PostgreSQL job queue retries, stale-lock dead-letter timeout, and exponential backoff |
 | `LOG_JSON` | Emit structured JSON logs with `request_id`, `duration_ms`, and `solver_status` (`true` default) |
+| `AUTH_SECRET_KEY`, `AUTH_TOKEN_TTL_MINUTES` | HMAC-SHA256 signing key and Bearer token TTL for RBAC login (`480` min default; **change secret in production**) |
+
+## Demo Accounts & RBAC Roles
+Read-only analytics and What-If previews work without logging in. Protected mutations enforce Bearer tokens + roles (`401`/`403`), and zoning decisions derive reviewer identity strictly from the verified token (client-supplied names are ignored):
+
+| Username | Password | Role | Permitted Actions |
+| :--- | :--- | :--- | :--- |
+| `viewer` | `viewer123` | `viewer` | Read-only dashboards, advisor compare, What-If preview |
+| `planner` | `planner123` | `planner` | + Dispatch runs, saved scenarios, exact VRP, feed ingestion |
+| `reviewer` | `reviewer123` | `zoning_reviewer` | + Append-only human zoning review decisions |
+| `admin` | `admin123` | `admin` | Full access |
 
 ## Backup & Restore Verification
 ```powershell
