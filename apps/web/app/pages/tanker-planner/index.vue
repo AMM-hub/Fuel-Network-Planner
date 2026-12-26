@@ -392,6 +392,20 @@ function syncRouteMapData() {
 async function renderRouteMap() {
   await nextTick()
   if (!routeMapEl.value || !activeRun.value?.depot) return
+  // The map container is inside `v-if="activeRun.routes.length"`, so a new dispatch run
+  // (QUEUED detail has no routes) destroys and recreates the DOM node while the MapLibre
+  // instance stays bound to the detached canvas — the panel then renders blank. Rebuild
+  // the map whenever the live instance is no longer mounted in the current container.
+  if (routeMap) {
+    const mountedCanvas = routeMap.getCanvas()
+    if (!mountedCanvas || !routeMapEl.value.contains(mountedCanvas)) {
+      routeMapRo?.disconnect()
+      routeMapRo = null
+      routeMap.remove()
+      routeMap = null
+      routeMapReady = false
+    }
+  }
   if (!routeMap) {
     const depot = activeRun.value.depot
     routeMap = new maplibregl.Map({
