@@ -57,7 +57,7 @@ Toggling the layer paints the **637** hex demand cells across all four governora
 
 ![Expansion Advisor: SYN-001 compared against operational fix, site expansion, and a new station](docs/assets/03-expansion-advisor.png)
 
-For **SYN-001** the advisor prices all three routes on one basis. **Operational Fix** is recommended: **18,000 BHD** CAPEX, a **96.28%** peak-utilisation drop per 100k BHD, and all 4 unstable hours eliminated. **Site Expansion** needs **145,000 BHD** (NPV −434,028 BHD) and a **new station** **680,000 BHD** (NPV −1,404,256 BHD). The Huff reconciliation is printed explicitly — **76,131 = 66,459 cannibalized + 9,672 net new** L/week, `AD-002` conservation **PASS** — so the new-build case cannot quietly count litres that already belong to a neighbour. The sensitivity band is shown as `LOW` confidence rather than hidden.
+For **SYN-001** the advisor prices all three routes on one basis and enforces a **service-level target**: no option is recommended unless it lands at **≤ 85 % peak utilisation and ≤ 10 minutes' wait**. Operational Fix (18,000 BHD) is disqualified — it leaves the station at **98.21 %** and **88.7 min** — so **Site Expansion** is recommended: **135,000 BHD**, **77.03 %** peak, **2.6 min** wait, plus 67.2 h of tank autonomy (NPV −269,603 BHD). A new station costs **360,000 BHD** (NPV −557,061 BHD) and would need **45,150 net-new L/week** to break even. The Huff reconciliation is printed explicitly — **76,131 = 66,459 cannibalized + 9,672 net new** L/week, `AD-002` conservation **PASS** — so the new-build case cannot quietly count litres that already belong to a neighbour. Economics use a blended **0.045 BHD/L** margin (0.018 fuel + 0.027 ancillary) and the sensitivity band is shown as `LOW` confidence rather than hidden.
 
 ### 4. Tanker Replenishment Planner — can the fleet keep up?
 
@@ -69,7 +69,7 @@ The despatch run shows what a real plan has to admit: **5 vehicles, 8 trips, 9 s
 
 ![What-If Simulator: candidate pin snapped to an arterial road with cannibalization flow lines and impact cards](docs/assets/05-whatif-simulator.png)
 
-A candidate pin at `50.556, 26.191` is snapped server-side by PostGIS to **Avenue 23** — a tertiary road, **44.4 m** offset, snap confidence **0.84** — and evaluated in about **0.2 s**. The map shows the snap (dashed) and the **cannibalization flows** (amber) to the incumbents it would pull volume from. The cards underneath quantify it: candidate volume **87,312 L/week**, of which **78,215 L/week is cannibalized** and only **9,096 L/week net-new**; SYN-001's peak utilisation falls from **115.54%** to **108.05%** (still `UNSTABLE`); the depot needs **+9,096 L/week**, i.e. about **one extra weekly trip**; and the NPV is **−1,408,672 BHD**. That is the answer, stated plainly.
+A candidate pin at `50.556, 26.191` is snapped server-side by PostGIS to **Avenue 23** — a tertiary road, **44.4 m** offset, snap confidence **0.84** — and evaluated in about **0.2 s**. The map shows the snap (dashed) and the **cannibalization flows** (amber) to the incumbents it would pull volume from. The cards underneath quantify it: candidate volume **87,312 L/week**, of which **78,215 L/week is cannibalized** and only **9,096 L/week net-new**; SYN-001's peak utilisation falls from **115.54%** to **108.05%** (still `UNSTABLE`); the depot needs **+9,096 L/week**, i.e. about **one extra weekly trip**; and the NPV is **−566,096 BHD** (break-even 45,150 net-new L/week). That is the answer, stated plainly.
 
 ### 6. Land & Growth Watch — what is about to change around us?
 
