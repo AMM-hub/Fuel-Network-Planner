@@ -389,6 +389,7 @@ export interface AdvisorCompareResponse {
         label: string
         service_time_reduction_pct: number
         post_queue: OptionQueueSummary
+        meets_service_target?: boolean
         queue_relief_efficiency: QueueReliefEfficiency
         economics: OptionEconomics
       }
@@ -398,12 +399,15 @@ export interface AdvisorCompareResponse {
         extra_diesel_servers: number
         autonomy_gain_hours: number
         post_queue: OptionQueueSummary
+        meets_service_target?: boolean
         queue_relief_efficiency: QueueReliefEfficiency
         net_new_weekly_volume_l: number
         economics: OptionEconomics
       }
       new_station: {
         label: string
+        meets_service_target?: boolean
+        target_meets_service_target?: boolean
         candidate_site: {
           source_cell_code: string
           snapped_longitude: number

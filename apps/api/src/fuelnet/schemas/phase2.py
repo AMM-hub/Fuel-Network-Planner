@@ -41,6 +41,8 @@ class AdvisorCompareRequest(BaseModel):
     margin_bhd_per_l: float = Field(0.022, ge=0.0, le=0.5)
     discount_rate: float = Field(0.08, ge=0.0, lt=0.5)
     horizon_years: int = Field(10, ge=1, le=30)
+    target_max_utilization: float = Field(0.85, gt=0.4, lt=1.0)
+    target_max_wait_minutes: float = Field(10.0, gt=0.0, le=60.0)
 
 
 class AdvisorCompareResponse(BaseModel):

@@ -139,6 +139,14 @@
           <dl class="kv">
             <dt>Peak Utilization</dt>
             <dd class="mono num">{{ cmp.data.target_station.baseline_queue.peak_utilization_pct }}% → <b>{{ cmp.data.options.operational_fix.post_queue.peak_utilization_pct }}%</b></dd>
+            <dt>Peak Wait</dt>
+            <dd class="mono num">{{ cmp.data.options.operational_fix.post_queue.peak_wait_min != null ? `${cmp.data.options.operational_fix.post_queue.peak_wait_min.toFixed(1)} min` : 'unstable' }}</dd>
+            <dt>Service Target</dt>
+            <dd>
+              <UiStatusBadge :variant="cmp.data.options.operational_fix.meets_service_target ? 'green' : 'red'">
+                {{ cmp.data.options.operational_fix.meets_service_target ? 'PASS (≤85% · ≤10m)' : 'FAIL (≤85% · ≤10m)' }}
+              </UiStatusBadge>
+            </dd>
             <dt>Unstable Hours Cut</dt>
             <dd class="mono num">{{ cmp.data.options.operational_fix.queue_relief_efficiency.unstable_hours_eliminated }}</dd>
             <dt>Relief / 100k BHD</dt>
@@ -154,12 +162,20 @@
           <div class="opt-head">
             <h3>{{ cmp.data.options.site_expansion.label }}</h3>
             <UiStatusBadge :variant="isWinner('SITE_EXPANSION') ? 'brand' : 'amber'">
-              +{{ cmp.data.options.site_expansion.extra_gasoline_servers }} Bays · +{{ cmp.data.options.site_expansion.autonomy_gain_hours }}h Tank
+              {{ isWinner('SITE_EXPANSION') ? 'Recommended' : `+${cmp.data.options.site_expansion.extra_gasoline_servers} Bays · +${cmp.data.options.site_expansion.autonomy_gain_hours}h Tank` }}
             </UiStatusBadge>
           </div>
           <dl class="kv">
             <dt>Peak Utilization</dt>
             <dd class="mono num">{{ cmp.data.target_station.baseline_queue.peak_utilization_pct }}% → <b>{{ cmp.data.options.site_expansion.post_queue.peak_utilization_pct }}%</b></dd>
+            <dt>Peak Wait</dt>
+            <dd class="mono num">{{ cmp.data.options.site_expansion.post_queue.peak_wait_min != null ? `${cmp.data.options.site_expansion.post_queue.peak_wait_min.toFixed(1)} min` : 'unstable' }}</dd>
+            <dt>Service Target</dt>
+            <dd>
+              <UiStatusBadge :variant="cmp.data.options.site_expansion.meets_service_target ? 'green' : 'red'">
+                {{ cmp.data.options.site_expansion.meets_service_target ? 'PASS (≤85% · ≤10m)' : 'FAIL (≤85% · ≤10m)' }}
+              </UiStatusBadge>
+            </dd>
             <dt>Unstable Hours Cut</dt>
             <dd class="mono num">{{ cmp.data.options.site_expansion.queue_relief_efficiency.unstable_hours_eliminated }}</dd>
             <dt>Relief / 100k BHD</dt>

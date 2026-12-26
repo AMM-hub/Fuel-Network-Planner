@@ -246,6 +246,8 @@ def advisor_compare(
         margin_bhd_per_l=payload.margin_bhd_per_l,
         discount_rate=payload.discount_rate,
         horizon_years=payload.horizon_years,
+        target_max_utilization=payload.target_max_utilization,
+        target_max_wait_minutes=payload.target_max_wait_minutes,
     )
 
     return AdvisorCompareResponse(

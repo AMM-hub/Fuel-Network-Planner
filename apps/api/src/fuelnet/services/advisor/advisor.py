@@ -138,6 +138,22 @@ def _queue_relief_efficiency(before: dict[str, Any], after: dict[str, Any], cape
     }
 
 
+def _meets_service_target(q: dict[str, Any], max_util: float, max_wait_min: float) -> bool:
+    return (
+        q["peak_queue_state"] != "UNSTABLE"
+        and q["unstable_hours_per_day"] == 0
+        and q["peak_utilization"] <= max_util
+        and q["peak_wait_min"] is not None
+        and q["peak_wait_min"] <= max_wait_min
+    )
+
+
+def _format_wait_label(q: dict[str, Any]) -> str:
+    if q["peak_queue_state"] == "UNSTABLE" or q["peak_wait_min"] is None:
+        return "unstable"
+    return f"{q['peak_wait_min']:.1f} min"
+
+
 def compare_three_options(
     target_idx: int,
     station_records: list[dict[str, Any]],
@@ -156,6 +172,8 @@ def compare_three_options(
     discount_rate: float = 0.08,
     horizon_years: int = 10,
     option_costs_override: dict[str, tuple[float, float, float]] | None = None,
+    target_max_utilization: float = 0.85,
+    target_max_wait_minutes: float = 10.0,
 ) -> dict[str, Any]:
     """Compare Operational Fix (A), Site Expansion (B), and New Station (C) using shared services."""
     costs = {**DEFAULT_OPTION_COSTS, **(option_costs_override or {})}
@@ -316,28 +334,70 @@ def compare_three_options(
         key=lambda r: r["volume_change_weekly_l"],
     )[:6]
 
-    # Clear deterministic recommendation honoring queue-relief efficiency & NPV
-    if baseline_q["peak_queue_state"] == "UNSTABLE" and opt_a_q["unstable_hours_per_day"] == 0:
-        recommended = "OPERATIONAL_FIX"
-        rec_reason = (
-            f"Operational fix eliminates all {opt_a_eff['unstable_hours_eliminated']} unstable hours "
-            f"at the highest queue-relief efficiency ({opt_a_eff['util_drop_pct_per_100k_bhd']}% util drop / 100k BHD)."
-        )
-    elif opt_c_econ.npv_bhd > max(0.0, opt_b_econ.npv_bhd) and sensitivity["decision_confidence"] in ("HIGH", "MEDIUM"):
+    # Service-level target enforcement: only recommend an option if it meets <=85% util and <=10 min wait.
+    opt_a_meets = _meets_service_target(opt_a_q, target_max_utilization, target_max_wait_minutes)
+    opt_b_meets = _meets_service_target(opt_b_q, target_max_utilization, target_max_wait_minutes)
+    opt_c_target_meets = _meets_service_target(opt_c_target_q, target_max_utilization, target_max_wait_minutes)
+    opt_c_new_meets = _meets_service_target(opt_c_new_q, target_max_utilization, target_max_wait_minutes)
+
+    max_u_pct = round(target_max_utilization * 100.0, 1)
+    baseline_overloaded = (
+        baseline_q["peak_queue_state"] == "UNSTABLE"
+        or baseline_q["peak_utilization"] > target_max_utilization
+        or (baseline_q["peak_wait_min"] is not None and baseline_q["peak_wait_min"] > target_max_wait_minutes)
+    )
+    opt_c_viable = (
+        opt_c_econ.npv_bhd > max(0.0, opt_b_econ.npv_bhd)
+        and sensitivity["decision_confidence"] in ("HIGH", "MEDIUM")
+        and opt_c_new_meets
+    )
+
+    if baseline_overloaded:
+        if opt_a_meets:
+            recommended = "OPERATIONAL_FIX"
+            rec_reason = (
+                f"Operational Fix meets the <={max_u_pct}% / <={target_max_wait_minutes:g} min service target "
+                f"({opt_a_q['peak_utilization_pct']}% peak, {_format_wait_label(opt_a_q)} wait) at the lowest CAPEX "
+                f"({opt_a_eff['util_drop_pct_per_100k_bhd']}% util drop / 100k BHD)."
+            )
+        elif opt_c_viable and opt_c_target_meets:
+            recommended = "NEW_STATION"
+            rec_reason = (
+                f"New station captures {opt_c_huff.net_new_weekly_volume_l:,.0f} net-new L/wk with positive NPV "
+                f"({opt_c_econ.npv_bhd:,.0f} BHD) and brings both target and new stations within the "
+                f"<={max_u_pct}% / <={target_max_wait_minutes:g} min target."
+            )
+        elif opt_b_meets:
+            recommended = "SITE_EXPANSION"
+            rec_reason = (
+                f"Operational Fix leaves peak utilization at {opt_a_q['peak_utilization_pct']}% "
+                f"({_format_wait_label(opt_a_q)} wait), missing the <={max_u_pct}% / <={target_max_wait_minutes:g} min service target. "
+                f"Site Expansion achieves {opt_b_q['peak_utilization_pct']}% ({_format_wait_label(opt_b_q)} wait) "
+                f"and adds {autonomy_gain_hours}h tank autonomy."
+            )
+        elif opt_c_viable:
+            recommended = "NEW_STATION"
+            rec_reason = (
+                f"New station is economically viable ({opt_c_econ.npv_bhd:,.0f} BHD NPV, "
+                f"{sensitivity['decision_confidence']} confidence), though target station still needs local bay relief "
+                f"({opt_c_target_q['peak_utilization_pct']}% / {_format_wait_label(opt_c_target_q)})."
+            )
+        else:
+            recommended = "SITE_EXPANSION"
+            rec_reason = (
+                f"Warning: Operational Fix misses the <={max_u_pct}% / <={target_max_wait_minutes:g} min target "
+                f"({opt_a_q['peak_utilization_pct']}% / {_format_wait_label(opt_a_q)}), and even Site Expansion leaves "
+                f"{opt_b_q['peak_utilization_pct']}% ({_format_wait_label(opt_b_q)}). Additional bays or corridor relief are required."
+            )
+    elif opt_c_viable:
         recommended = "NEW_STATION"
         rec_reason = (
             f"New station captures {opt_c_huff.net_new_weekly_volume_l:,.0f} net-new L/wk "
             f"with positive estimated NPV ({opt_c_econ.npv_bhd:,.0f} BHD) and {sensitivity['decision_confidence']} sensitivity confidence."
         )
-    elif baseline_q["peak_utilization"] > 0.85:
-        recommended = "SITE_EXPANSION"
-        rec_reason = (
-            f"Site expansion reduces peak utilization by {opt_b_eff['peak_util_drop_pct']}% "
-            f"and adds {autonomy_gain_hours}h tank autonomy with lower CAPEX than building a new station."
-        )
     else:
         recommended = "MONITOR"
-        rec_reason = "Target station is not under critical overload and new-station net-new NPV is not compelling under current assumptions."
+        rec_reason = "Target station meets service targets and new-station net-new NPV is not compelling under current assumptions."
 
     return {
         "target_station": {
@@ -354,6 +414,7 @@ def compare_three_options(
                 "label": "Option A — Operational Fix",
                 "service_time_reduction_pct": service_time_reduction_pct,
                 "post_queue": opt_a_q,
+                "meets_service_target": opt_a_meets,
                 "queue_relief_efficiency": opt_a_eff,
                 "incremental_weekly_volume_l": 0.0,
                 "cannibalized_weekly_volume_l": 0.0,
@@ -366,6 +427,7 @@ def compare_three_options(
                 "extra_tank_capacity_l_by_grade": extra_tanks,
                 "autonomy_gain_hours": autonomy_gain_hours,
                 "post_queue": opt_b_q,
+                "meets_service_target": opt_b_meets,
                 "queue_relief_efficiency": opt_b_eff,
                 "net_new_weekly_volume_l": round(opt_b_huff.net_new_weekly_volume_l, 1),
                 "cannibalized_weekly_volume_l": round(opt_b_huff.cannibalized_weekly_volume_l, 1),
@@ -376,6 +438,8 @@ def compare_three_options(
                 "candidate_site": candidate_site_meta,
                 "candidate_gasoline_servers": candidate_gasoline_servers,
                 "candidate_diesel_servers": candidate_diesel_servers,
+                "meets_service_target": opt_c_new_meets,
+                "target_meets_service_target": opt_c_target_meets,
                 "demand_shift": {
                     "weekly_candidate_volume_l": round(opt_c_huff.candidate_weekly_volume_l, 1),
                     "cannibalized_weekly_volume_l": round(opt_c_huff.cannibalized_weekly_volume_l, 1),
@@ -409,6 +473,11 @@ def compare_three_options(
             "margin_bhd_per_l": margin_bhd_per_l,
             "discount_rate": discount_rate,
             "horizon_years": horizon_years,
+            "service_level_targets": {
+                "max_utilization": target_max_utilization,
+                "max_utilization_pct": max_u_pct,
+                "max_wait_minutes": target_max_wait_minutes,
+            },
             "all_values_are_estimates": True,
         },
     }
