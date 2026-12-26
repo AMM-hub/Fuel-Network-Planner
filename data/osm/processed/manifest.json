@@ -28,5 +28,5 @@
     50.72
   ],
   "fuel_station_pois_imported": false,
-  "output_file": "C:\\Users\\AMD\\Desktop\\Fuel Network Planner\\fuel-network-planner\\data\\osm\\processed\\bahrain_roads.geojson"
+  "output_file": "data/osm/processed/bahrain_roads.geojson"
 }

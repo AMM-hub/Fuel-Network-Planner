@@ -1,0 +1,51 @@
+MIT License
+
+Copyright (c) 2026 Fuel Network Planner Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+THIRD-PARTY OPEN DATA NOTICE (ODbL 1.0)
+================================================================================
+
+The MIT License above applies strictly to the original source code and
+documentation in this repository. It does NOT replace the license of included
+third-party geographic datasets:
+
+1. Bahrain Road Network (`data/osm/processed/bahrain_roads.geojson`)
+   - Source: OpenStreetMap via Overpass API
+   - License: Open Database License (ODbL) v1.0
+     https://opendatacommons.org/licenses/odbl/1-0/
+   - Attribution: © OpenStreetMap contributors
+     https://www.openstreetmap.org/copyright
+   - Note: Only drivable road geometry is included; zero real fuel-station POIs
+     (`amenity=fuel`) are imported.
+
+2. Bahrain Governorate Coastlines (`data/public/bahrain/governorates.geojson`)
+   - Source: geoBoundaries gbOpen BHR ADM1 (OpenStreetMap-derived)
+     https://www.geoboundaries.org/api/current/gbOpen/BHR/ADM1/
+   - License: Open Database License (ODbL) v1.0
+   - Attribution: geoBoundaries gbOpen BHR ADM1 · © OpenStreetMap contributors
+   - Note: Population reference weights attached for cell disaggregation are
+     illustrative synthetic demonstration values, not official census counts.
+
+3. Synthetic Operational Baseline (`data/synthetic/`)
+   - All stations, pump capacities, sales time series, tank inventories, and
+     fleet records are 100% synthetic demonstration data generated
+     deterministically (`seed=42017`).

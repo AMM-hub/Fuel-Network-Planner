@@ -276,7 +276,7 @@ def fetch_and_save_bahrain_roads(
         "road_class_counts": dict(sorted(class_counts.items())),
         "bbox": list(BAHRAIN_BBOX),
         "fuel_station_pois_imported": False,
-        "output_file": str(geojson_path),
+        "output_file": f"data/osm/processed/{geojson_path.name}",
     }
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return manifest

@@ -93,3 +93,28 @@ def test_database_synthetic_and_estimate_invariants():
         assert conn.execute(text("SELECT COUNT(*) FROM fnp.station_hourly_grade WHERE synthetic IS NOT TRUE")).scalar_one() == 0
         assert conn.execute(text("SELECT COUNT(*) FROM fnp.fleet_vehicles WHERE synthetic IS NOT TRUE")).scalar_one() == 0
         assert conn.execute(text("SELECT COUNT(*) FROM fnp.model_runs WHERE is_estimate IS NOT TRUE")).scalar_one() == 0
+
+
+LOCAL_PATH_PATTERN = re.compile(r"(?:[A-Za-z]:\\{1,2}Users\\|/Users/|/home/[a-zA-Z0-9._-]+/)")
+
+
+def test_no_leaked_local_host_paths():
+    root = _repo_root()
+    self_path = Path(__file__).resolve()
+    violations: list[str] = []
+    for sub in ("apps", "data", "docs"):
+        base = root / sub
+        if not base.exists():
+            continue
+        for path in base.rglob("*"):
+            if not path.is_file() or path.resolve() == self_path:
+                continue
+            if any(part in SKIP_DIRS for part in path.parts):
+                continue
+            if path.suffix.lower() in SKIP_EXTS:
+                continue
+            txt = path.read_text(encoding="utf-8", errors="ignore")
+            matches = LOCAL_PATH_PATTERN.findall(txt)
+            if matches:
+                violations.append(f"{path.relative_to(root)}: {sorted(set(matches))}")
+    assert not violations, f"Leaked local host path(s) found: {violations}"
