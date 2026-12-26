@@ -1,0 +1,32 @@
+{
+  "source_key": "osm_bahrain_roads",
+  "source_url": "https://overpass-api.de/api/interpreter",
+  "source_type": "OPEN_STREET_MAP",
+  "license_label": "ODbL 1.0",
+  "attribution_text": "\u00a9 OpenStreetMap contributors",
+  "spatial_resolution": "directed_road_segments",
+  "fetched_at": "2026-12-25T18:46:20.606753+00:00",
+  "content_hash": "be98014bf643b87a42356833f0453a9d03ce6ad72e94c5469738bb790b42c916",
+  "segment_count": 12266,
+  "node_count": 8976,
+  "road_class_counts": {
+    "motorway": 232,
+    "motorway_link": 405,
+    "primary": 1501,
+    "primary_link": 584,
+    "secondary": 2319,
+    "secondary_link": 646,
+    "tertiary": 5739,
+    "tertiary_link": 716,
+    "trunk": 58,
+    "trunk_link": 66
+  },
+  "bbox": [
+    25.78,
+    50.38,
+    26.33,
+    50.72
+  ],
+  "fuel_station_pois_imported": false,
+  "output_file": "C:\\Users\\AMD\\Desktop\\Fuel Network Planner\\fuel-network-planner\\data\\osm\\processed\\bahrain_roads.geojson"
+}

@@ -1,0 +1,38 @@
+{
+  "seed": 42017,
+  "start": "2026-01-05",
+  "days": 90,
+  "stations_count": 24,
+  "generator_version": "1.2.0",
+  "timezone": "Asia/Bahrain",
+  "grades": [
+    "91",
+    "95",
+    "DIESEL"
+  ],
+  "clusters": [
+    "LOW_DEMAND_QUIET_AREA",
+    "OVERLOADED_HIGHWAY_HUB",
+    "UNDERSERVED_NEW_GROWTH_ZONE"
+  ],
+  "scenario_id": "demo-42017",
+  "station_count": 24,
+  "hourly_grade_rows": 155520,
+  "config_hash": "c1b70d7e3dbddabb00ce0702cf86bd26b22178bf3236002d86c56f7dd9e6f1ee",
+  "dataset_hash": "b35e05af09685b41504ed09e31a71ec835a2b1e1230edf9c87b1af8e52b32fe1",
+  "is_synthetic": true,
+  "osm_segment_count": 12266,
+  "osm_node_count": 8976,
+  "demand_cell_count": 637,
+  "integrity_checks": {
+    "status": "PASS",
+    "invalid_geometries": 0,
+    "station_count": 24,
+    "unsnapped_stations": 0,
+    "hourly_grade_rows": 155520,
+    "mass_balance_violations": 0,
+    "overfill_violations": 0,
+    "fleet_vehicles": 5,
+    "service_pools": 48
+  }
+}

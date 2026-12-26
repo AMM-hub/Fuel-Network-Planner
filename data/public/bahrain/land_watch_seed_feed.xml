@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Bahrain Public Development Announcements (Synthetic Demo Feed)</title>
+    <link>https://demo.fuelnetworkplanner.local/announcements</link>
+    <description>Illustrative synthetic public-announcement feed for offline Land Watch testing and demonstration. Not live government notices.</description>
+    <item>
+      <title>New Residential Housing Phases Announced in Salman Town</title>
+      <link>https://demo.fuelnetworkplanner.local/announcements/salman-town-housing-phase-4?utm_source=demo</link>
+      <pubDate>Mon, 16 Mar 2026 09:00:00 +0300</pubDate>
+      <description>Urban planning officials announced Phase 4 residential housing construction in Salman Town delivering 1,250 new housing units and two neighborhood mosques over 2027 and 2028. Access road improvements will link the district to Northern coastal arterials.</description>
+    </item>
+    <item>
+      <title>Diyar Al Muharraq Commercial Retail Hub Expansion</title>
+      <link>https://demo.fuelnetworkplanner.local/announcements/diyar-muharraq-retail-hub</link>
+      <pubDate>Thu, 19 Mar 2026 11:30:00 +0300</pubDate>
+      <description>Developers released plans for a new commercial hub in Diyar Al Muharraq featuring 42 retail outlets, grocery anchors, and 900 parking bays slated for completion in 2027.</description>
+    </item>
+    <item>
+      <title>Tubli Bypass Highway Corridor Interchange Upgrade</title>
+      <link>https://demo.fuelnetworkplanner.local/announcements/tubli-corridor-interchange</link>
+      <pubDate>Sun, 22 Mar 2026 08:15:00 +0300</pubDate>
+      <description>Ministry engineers published tender notices for an arterial road corridor upgrade along the Tubli interchange adding two lanes in each direction to ease commuter congestion within 12 months.</description>
+    </item>
+    <item>
+      <title>Hidd Logistics Park Industrial Warehousing Expansion</title>
+      <link>https://demo.fuelnetworkplanner.local/announcements/hidd-logistics-warehousing</link>
+      <pubDate>Tue, 24 Mar 2026 10:00:00 +0300</pubDate>
+      <description>The Hidd industrial logistics zone outlined 18 new cold-chain warehousing bays supporting freight trucks and port distribution with phased delivery between 2027 and 2029.</description>
+    </item>
+    <item>
+      <title>East Riffa Mixed-Use Community Center Proposal</title>
+      <link>https://demo.fuelnetworkplanner.local/announcements/east-riffa-mixed-use-center</link>
+      <pubDate>Thu, 26 Mar 2026 14:00:00 +0300</pubDate>
+      <description>A mixed-use development proposal in East Riffa combines outpatient clinics, office suites, and 180 residential apartments with no published completion timeline yet.</description>
+    </item>
+    <item>
+      <title>Sakhir Exhibition District Hospitality Precinct</title>
+      <link>https://demo.fuelnetworkplanner.local/announcements/sakhir-hospitality-precinct</link>
+      <pubDate>Sat, 28 Mar 2026 09:45:00 +0300</pubDate>
+      <description>A hospitality and commercial hub masterplan near Sakhir proposes 350 hotel rooms and conference facilities targeted for 2030.</description>
+    </item>
+  </channel>
+</rss>

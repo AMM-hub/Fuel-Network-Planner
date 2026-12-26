@@ -1,0 +1,1106 @@
+[
+  {
+    "id": "e85441bd-f6b4-5040-b6fb-f63c8d3380f8",
+    "station_code": "SYN-001",
+    "display_name": "Synthetic Station 01",
+    "cluster_code": "OVERLOADED_HIGHWAY_HUB",
+    "longitude": 50.549184,
+    "latitude": 26.196209,
+    "gasoline_servers": 4,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.798,
+    "mean_diesel_service_minutes": 8.818,
+    "base_arrivals_per_hour": 46.5,
+    "grade_mix": {
+      "91": 0.57,
+      "95": 0.344,
+      "DIESEL": 0.086
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.54916756941129,
+    "snapped_latitude": 26.196499374954296,
+    "snapped_road_segment_id": 2902,
+    "snapped_road_class": "tertiary",
+    "snapped_road_name": "Avenue 13",
+    "snap_offset_m": 32.2,
+    "snap_confidence": 0.905,
+    "governorate_code": "CAPITAL"
+  },
+  {
+    "id": "331341a0-55fd-587b-bb50-cfb870f7581b",
+    "station_code": "SYN-002",
+    "display_name": "Synthetic Station 02",
+    "cluster_code": "OVERLOADED_HIGHWAY_HUB",
+    "longitude": 50.555866,
+    "latitude": 26.194466,
+    "gasoline_servers": 5,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 8.126,
+    "mean_diesel_service_minutes": 9.379,
+    "base_arrivals_per_hour": 43.0,
+    "grade_mix": {
+      "91": 0.515,
+      "95": 0.385,
+      "DIESEL": 0.1
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.55644499439259,
+    "snapped_latitude": 26.194591048705085,
+    "snapped_road_segment_id": 3468,
+    "snapped_road_class": "tertiary",
+    "snapped_road_name": "Avenue 23",
+    "snap_offset_m": 59.48,
+    "snap_confidence": 0.9,
+    "governorate_code": "CAPITAL"
+  },
+  {
+    "id": "f4ed8965-5f8e-5fef-80e5-2f37b0bbb404",
+    "station_code": "SYN-003",
+    "display_name": "Synthetic Station 03",
+    "cluster_code": "OVERLOADED_HIGHWAY_HUB",
+    "longitude": 50.566466,
+    "latitude": 26.193553,
+    "gasoline_servers": 5,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.651,
+    "mean_diesel_service_minutes": 9.572,
+    "base_arrivals_per_hour": 39.926,
+    "grade_mix": {
+      "91": 0.563,
+      "95": 0.318,
+      "DIESEL": 0.119
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.5586509,
+    "snapped_latitude": 26.198572399999996,
+    "snapped_road_segment_id": 11169,
+    "snapped_road_class": "tertiary",
+    "snapped_road_name": "Avenue 13",
+    "snap_offset_m": 958.5,
+    "snap_confidence": 0.75,
+    "governorate_code": "CAPITAL"
+  },
+  {
+    "id": "d1728fbe-77c2-5cc3-9233-b7f0e78c8edc",
+    "station_code": "SYN-004",
+    "display_name": "Synthetic Station 04",
+    "cluster_code": "OVERLOADED_HIGHWAY_HUB",
+    "longitude": 50.577199,
+    "latitude": 26.193102,
+    "gasoline_servers": 6,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.952,
+    "mean_diesel_service_minutes": 9.602,
+    "base_arrivals_per_hour": 42.841,
+    "grade_mix": {
+      "91": 0.564,
+      "95": 0.329,
+      "DIESEL": 0.107
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.58858522278569,
+    "snapped_latitude": 26.192335752538327,
+    "snapped_road_segment_id": 2455,
+    "snapped_road_class": "primary",
+    "snapped_road_name": "Shaikh Jaber Al Ahmed Al Subah Highway",
+    "snap_offset_m": 1140.83,
+    "snap_confidence": 0.79,
+    "governorate_code": "CAPITAL"
+  },
+  {
+    "id": "7f5a6a56-1b79-5d56-9b35-c2ee44995b62",
+    "station_code": "SYN-005",
+    "display_name": "Synthetic Station 05",
+    "cluster_code": "OVERLOADED_HIGHWAY_HUB",
+    "longitude": 50.546789,
+    "latitude": 26.205927,
+    "gasoline_servers": 6,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.443,
+    "mean_diesel_service_minutes": 9.328,
+    "base_arrivals_per_hour": 42.575,
+    "grade_mix": {
+      "91": 0.568,
+      "95": 0.347,
+      "DIESEL": 0.085
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.54667923297732,
+    "snapped_latitude": 26.207713937442083,
+    "snapped_road_segment_id": 4657,
+    "snapped_road_class": "primary",
+    "snapped_road_name": "Shaikh Salman Highway",
+    "snap_offset_m": 198.21,
+    "snap_confidence": 0.947,
+    "governorate_code": "CAPITAL"
+  },
+  {
+    "id": "dcd629ae-6b59-507d-a045-17147083e46b",
+    "station_code": "SYN-006",
+    "display_name": "Synthetic Station 06",
+    "cluster_code": "OVERLOADED_HIGHWAY_HUB",
+    "longitude": 50.557712,
+    "latitude": 26.205731,
+    "gasoline_servers": 6,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 8.245,
+    "mean_diesel_service_minutes": 9.313,
+    "base_arrivals_per_hour": 42.667,
+    "grade_mix": {
+      "91": 0.554,
+      "95": 0.351,
+      "DIESEL": 0.095
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.555580695154745,
+    "snapped_latitude": 26.207133815348488,
+    "snapped_road_segment_id": 1537,
+    "snapped_road_class": "tertiary",
+    "snapped_road_name": "Bilad Al-Qadeem Avenue",
+    "snap_offset_m": 263.58,
+    "snap_confidence": 0.866,
+    "governorate_code": "CAPITAL"
+  },
+  {
+    "id": "ace0e91f-fce2-5787-a361-aead1aef9d63",
+    "station_code": "SYN-007",
+    "display_name": "Synthetic Station 07",
+    "cluster_code": "OVERLOADED_HIGHWAY_HUB",
+    "longitude": 50.567336,
+    "latitude": 26.205803,
+    "gasoline_servers": 7,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.445,
+    "mean_diesel_service_minutes": 8.955,
+    "base_arrivals_per_hour": 43.683,
+    "grade_mix": {
+      "91": 0.529,
+      "95": 0.371,
+      "DIESEL": 0.1
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.56740654368427,
+    "snapped_latitude": 26.205809048949348,
+    "snapped_road_segment_id": 1353,
+    "snapped_road_class": "secondary",
+    "snapped_road_name": "Highway 35",
+    "snap_offset_m": 7.08,
+    "snap_confidence": 0.949,
+    "governorate_code": "CAPITAL"
+  },
+  {
+    "id": "f10a9c7e-5d38-557a-9644-ce9164c34716",
+    "station_code": "SYN-008",
+    "display_name": "Synthetic Station 08",
+    "cluster_code": "OVERLOADED_HIGHWAY_HUB",
+    "longitude": 50.575398,
+    "latitude": 26.205056,
+    "gasoline_servers": 7,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.787,
+    "mean_diesel_service_minutes": 9.568,
+    "base_arrivals_per_hour": 40.611,
+    "grade_mix": {
+      "91": 0.518,
+      "95": 0.378,
+      "DIESEL": 0.104
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.57554933358517,
+    "snapped_latitude": 26.205049138209546,
+    "snapped_road_segment_id": 3422,
+    "snapped_road_class": "secondary",
+    "snapped_road_name": "Abdulrahman Jassim Kanoo Avenue",
+    "snap_offset_m": 15.14,
+    "snap_confidence": 0.947,
+    "governorate_code": "CAPITAL"
+  },
+  {
+    "id": "5e5665cd-3060-52c9-86c3-4867f9cab862",
+    "station_code": "SYN-009",
+    "display_name": "Synthetic Station 09",
+    "cluster_code": "UNDERSERVED_NEW_GROWTH_ZONE",
+    "longitude": 50.621594,
+    "latitude": 26.248754,
+    "gasoline_servers": 5,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.711,
+    "mean_diesel_service_minutes": 9.246,
+    "base_arrivals_per_hour": 25.424,
+    "grade_mix": {
+      "91": 0.56,
+      "95": 0.351,
+      "DIESEL": 0.089
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.6201697,
+    "snapped_latitude": 26.2487602,
+    "snapped_road_segment_id": 2764,
+    "snapped_road_class": "primary_link",
+    "snapped_road_name": null,
+    "snap_offset_m": 142.24,
+    "snap_confidence": 0.836,
+    "governorate_code": "MUHARRAQ"
+  },
+  {
+    "id": "66c166ff-d877-5b69-8828-4dd5470207e5",
+    "station_code": "SYN-010",
+    "display_name": "Synthetic Station 10",
+    "cluster_code": "UNDERSERVED_NEW_GROWTH_ZONE",
+    "longitude": 50.636563,
+    "latitude": 26.24852,
+    "gasoline_servers": 5,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.738,
+    "mean_diesel_service_minutes": 8.747,
+    "base_arrivals_per_hour": 29.227,
+    "grade_mix": {
+      "91": 0.515,
+      "95": 0.351,
+      "DIESEL": 0.134
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.6361316,
+    "snapped_latitude": 26.249288399999998,
+    "snapped_road_segment_id": 3728,
+    "snapped_road_class": "tertiary",
+    "snapped_road_name": "Avenue 45",
+    "snap_offset_m": 95.38,
+    "snap_confidence": 0.894,
+    "governorate_code": "MUHARRAQ"
+  },
+  {
+    "id": "5a395200-5a93-5621-85fa-8eacf9f5b730",
+    "station_code": "SYN-011",
+    "display_name": "Synthetic Station 11",
+    "cluster_code": "UNDERSERVED_NEW_GROWTH_ZONE",
+    "longitude": 50.646383,
+    "latitude": 26.247244,
+    "gasoline_servers": 6,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.037,
+    "mean_diesel_service_minutes": 9.23,
+    "base_arrivals_per_hour": 26.643,
+    "grade_mix": {
+      "91": 0.566,
+      "95": 0.296,
+      "DIESEL": 0.138
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.64638393943565,
+    "snapped_latitude": 26.24724959422746,
+    "snapped_road_segment_id": 3874,
+    "snapped_road_class": "tertiary",
+    "snapped_road_name": "Avenue 47",
+    "snap_offset_m": 0.63,
+    "snap_confidence": 0.91,
+    "governorate_code": "MUHARRAQ"
+  },
+  {
+    "id": "b98c2fd8-8133-57e1-8e19-71af5c8d195f",
+    "station_code": "SYN-012",
+    "display_name": "Synthetic Station 12",
+    "cluster_code": "UNDERSERVED_NEW_GROWTH_ZONE",
+    "longitude": 50.657372,
+    "latitude": 26.250214,
+    "gasoline_servers": 6,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.738,
+    "mean_diesel_service_minutes": 8.422,
+    "base_arrivals_per_hour": 29.424,
+    "grade_mix": {
+      "91": 0.524,
+      "95": 0.381,
+      "DIESEL": 0.095
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.65742944384982,
+    "snapped_latitude": 26.250218110090547,
+    "snapped_road_segment_id": 8540,
+    "snapped_road_class": "secondary",
+    "snapped_road_name": "Dry Dock Highway",
+    "snap_offset_m": 5.75,
+    "snap_confidence": 0.949,
+    "governorate_code": "MUHARRAQ"
+  },
+  {
+    "id": "bf5e2be6-1503-5cab-92fb-5a12e75715af",
+    "station_code": "SYN-013",
+    "display_name": "Synthetic Station 13",
+    "cluster_code": "UNDERSERVED_NEW_GROWTH_ZONE",
+    "longitude": 50.623261,
+    "latitude": 26.262018,
+    "gasoline_servers": 6,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.379,
+    "mean_diesel_service_minutes": 8.845,
+    "base_arrivals_per_hour": 28.174,
+    "grade_mix": {
+      "91": 0.51,
+      "95": 0.35,
+      "DIESEL": 0.14
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.62165534995714,
+    "snapped_latitude": 26.26191254341593,
+    "snapped_road_segment_id": 9913,
+    "snapped_road_class": "primary",
+    "snapped_road_name": "Khalifa Al-Kabeer Highway",
+    "snap_offset_m": 160.76,
+    "snap_confidence": 0.953,
+    "governorate_code": "MUHARRAQ"
+  },
+  {
+    "id": "f7a7f2ea-d812-50c4-8681-f2d4697e010a",
+    "station_code": "SYN-014",
+    "display_name": "Synthetic Station 14",
+    "cluster_code": "UNDERSERVED_NEW_GROWTH_ZONE",
+    "longitude": 50.633849,
+    "latitude": 26.261738,
+    "gasoline_servers": 6,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.221,
+    "mean_diesel_service_minutes": 8.424,
+    "base_arrivals_per_hour": 22.953,
+    "grade_mix": {
+      "91": 0.564,
+      "95": 0.318,
+      "DIESEL": 0.118
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.63394190992495,
+    "snapped_latitude": 26.26149839302359,
+    "snapped_road_segment_id": 9911,
+    "snapped_road_class": "primary",
+    "snapped_road_name": "Arad Highway",
+    "snap_offset_m": 28.11,
+    "snap_confidence": 0.975,
+    "governorate_code": "MUHARRAQ"
+  },
+  {
+    "id": "17ae9d02-9a76-5816-bbc9-18d93583f16e",
+    "station_code": "SYN-015",
+    "display_name": "Synthetic Station 15",
+    "cluster_code": "UNDERSERVED_NEW_GROWTH_ZONE",
+    "longitude": 50.646045,
+    "latitude": 26.263376,
+    "gasoline_servers": 7,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.485,
+    "mean_diesel_service_minutes": 8.415,
+    "base_arrivals_per_hour": 23.36,
+    "grade_mix": {
+      "91": 0.518,
+      "95": 0.347,
+      "DIESEL": 0.135
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.64379037497667,
+    "snapped_latitude": 26.260377326744084,
+    "snapped_road_segment_id": 11273,
+    "snapped_road_class": "primary",
+    "snapped_road_name": "Hidd Highway",
+    "snap_offset_m": 401.22,
+    "snap_confidence": 0.913,
+    "governorate_code": "MUHARRAQ"
+  },
+  {
+    "id": "0c84ef89-dfcf-5291-8ae6-44fd5f67908c",
+    "station_code": "SYN-016",
+    "display_name": "Synthetic Station 16",
+    "cluster_code": "UNDERSERVED_NEW_GROWTH_ZONE",
+    "longitude": 50.656008,
+    "latitude": 26.261616,
+    "gasoline_servers": 7,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.577,
+    "mean_diesel_service_minutes": 9.149,
+    "base_arrivals_per_hour": 30.739,
+    "grade_mix": {
+      "91": 0.548,
+      "95": 0.368,
+      "DIESEL": 0.084
+    },
+    "tank_capacities_l": {
+      "91": 70000.0,
+      "95": 55000.0,
+      "DIESEL": 45000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.65552739291309,
+    "snapped_latitude": 26.26145783769073,
+    "snapped_road_segment_id": 8686,
+    "snapped_road_class": "secondary",
+    "snapped_road_name": "Rayya Highway",
+    "snap_offset_m": 51.09,
+    "snap_confidence": 0.941,
+    "governorate_code": "MUHARRAQ"
+  },
+  {
+    "id": "16b7a231-d07e-58bf-96f1-01ada07b53e2",
+    "station_code": "SYN-017",
+    "display_name": "Synthetic Station 17",
+    "cluster_code": "LOW_DEMAND_QUIET_AREA",
+    "longitude": 50.503013,
+    "latitude": 26.048021,
+    "gasoline_servers": 5,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.07,
+    "mean_diesel_service_minutes": 8.878,
+    "base_arrivals_per_hour": 8.664,
+    "grade_mix": {
+      "91": 0.557,
+      "95": 0.332,
+      "DIESEL": 0.111
+    },
+    "tank_capacities_l": {
+      "91": 45000.0,
+      "95": 35000.0,
+      "DIESEL": 30000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.5002584,
+    "snapped_latitude": 26.0479954,
+    "snapped_road_segment_id": 3525,
+    "snapped_road_class": "secondary_link",
+    "snapped_road_name": "Road 5428",
+    "snap_offset_m": 275.58,
+    "snap_confidence": 0.784,
+    "governorate_code": "SOUTHERN"
+  },
+  {
+    "id": "74e14207-17a3-537c-8c9d-5b328533c658",
+    "station_code": "SYN-018",
+    "display_name": "Synthetic Station 18",
+    "cluster_code": "LOW_DEMAND_QUIET_AREA",
+    "longitude": 50.517306,
+    "latitude": 26.046867,
+    "gasoline_servers": 5,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.327,
+    "mean_diesel_service_minutes": 8.586,
+    "base_arrivals_per_hour": 12.248,
+    "grade_mix": {
+      "91": 0.564,
+      "95": 0.352,
+      "DIESEL": 0.084
+    },
+    "tank_capacities_l": {
+      "91": 45000.0,
+      "95": 35000.0,
+      "DIESEL": 30000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.51719927643714,
+    "snapped_latitude": 26.038463327841395,
+    "snapped_road_segment_id": 9661,
+    "snapped_road_class": "tertiary",
+    "snapped_road_name": "Gulf of Bahrain Avenue",
+    "snap_offset_m": 930.75,
+    "snap_confidence": 0.755,
+    "governorate_code": "SOUTHERN"
+  },
+  {
+    "id": "11509fc2-bff4-563d-84ce-a1dfe93043b0",
+    "station_code": "SYN-019",
+    "display_name": "Synthetic Station 19",
+    "cluster_code": "LOW_DEMAND_QUIET_AREA",
+    "longitude": 50.53422,
+    "latitude": 26.047097,
+    "gasoline_servers": 6,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 6.854,
+    "mean_diesel_service_minutes": 8.968,
+    "base_arrivals_per_hour": 10.452,
+    "grade_mix": {
+      "91": 0.566,
+      "95": 0.316,
+      "DIESEL": 0.118
+    },
+    "tank_capacities_l": {
+      "91": 45000.0,
+      "95": 35000.0,
+      "DIESEL": 30000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.53654459358058,
+    "snapped_latitude": 26.047126410816816,
+    "snapped_road_segment_id": 6104,
+    "snapped_road_class": "tertiary",
+    "snapped_road_name": "Avenue 76",
+    "snap_offset_m": 232.58,
+    "snap_confidence": 0.871,
+    "governorate_code": "SOUTHERN"
+  },
+  {
+    "id": "938f929f-507f-5d75-9206-7f7feffd4815",
+    "station_code": "SYN-020",
+    "display_name": "Synthetic Station 20",
+    "cluster_code": "LOW_DEMAND_QUIET_AREA",
+    "longitude": 50.545815,
+    "latitude": 26.049742,
+    "gasoline_servers": 6,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.415,
+    "mean_diesel_service_minutes": 8.371,
+    "base_arrivals_per_hour": 9.445,
+    "grade_mix": {
+      "91": 0.548,
+      "95": 0.324,
+      "DIESEL": 0.128
+    },
+    "tank_capacities_l": {
+      "91": 45000.0,
+      "95": 35000.0,
+      "DIESEL": 30000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.536716532945604,
+    "snapped_latitude": 26.05039599011853,
+    "snapped_road_segment_id": 2163,
+    "snapped_road_class": "tertiary",
+    "snapped_road_name": "Avenue 76",
+    "snap_offset_m": 913.07,
+    "snap_confidence": 0.758,
+    "governorate_code": "SOUTHERN"
+  },
+  {
+    "id": "dc4637e9-b037-59c7-a050-a09586ba3aed",
+    "station_code": "SYN-021",
+    "display_name": "Synthetic Station 21",
+    "cluster_code": "LOW_DEMAND_QUIET_AREA",
+    "longitude": 50.504647,
+    "latitude": 26.075502,
+    "gasoline_servers": 6,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.256,
+    "mean_diesel_service_minutes": 8.379,
+    "base_arrivals_per_hour": 12.517,
+    "grade_mix": {
+      "91": 0.534,
+      "95": 0.327,
+      "DIESEL": 0.139
+    },
+    "tank_capacities_l": {
+      "91": 45000.0,
+      "95": 35000.0,
+      "DIESEL": 30000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.50703697923292,
+    "snapped_latitude": 26.07578450708316,
+    "snapped_road_segment_id": 2228,
+    "snapped_road_class": "secondary",
+    "snapped_road_name": "Shaikh Hamad Avenue",
+    "snap_offset_m": 241.08,
+    "snap_confidence": 0.91,
+    "governorate_code": "NORTHERN"
+  },
+  {
+    "id": "2a326f2e-6e24-5ad5-baf3-0952bd1b9679",
+    "station_code": "SYN-022",
+    "display_name": "Synthetic Station 22",
+    "cluster_code": "LOW_DEMAND_QUIET_AREA",
+    "longitude": 50.515647,
+    "latitude": 26.074762,
+    "gasoline_servers": 6,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 6.765,
+    "mean_diesel_service_minutes": 8.462,
+    "base_arrivals_per_hour": 8.716,
+    "grade_mix": {
+      "91": 0.551,
+      "95": 0.355,
+      "DIESEL": 0.094
+    },
+    "tank_capacities_l": {
+      "91": 45000.0,
+      "95": 35000.0,
+      "DIESEL": 30000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.514941479654354,
+    "snapped_latitude": 26.074806289228913,
+    "snapped_road_segment_id": 10500,
+    "snapped_road_class": "tertiary",
+    "snapped_road_name": null,
+    "snap_offset_m": 70.73,
+    "snap_confidence": 0.898,
+    "governorate_code": "SOUTHERN"
+  },
+  {
+    "id": "35f35387-1be1-5471-a983-feddab784782",
+    "station_code": "SYN-023",
+    "display_name": "Synthetic Station 23",
+    "cluster_code": "LOW_DEMAND_QUIET_AREA",
+    "longitude": 50.530187,
+    "latitude": 26.075744,
+    "gasoline_servers": 6,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.165,
+    "mean_diesel_service_minutes": 8.142,
+    "base_arrivals_per_hour": 9.65,
+    "grade_mix": {
+      "91": 0.538,
+      "95": 0.368,
+      "DIESEL": 0.094
+    },
+    "tank_capacities_l": {
+      "91": 45000.0,
+      "95": 35000.0,
+      "DIESEL": 30000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.53097302284046,
+    "snapped_latitude": 26.07398469713108,
+    "snapped_road_segment_id": 496,
+    "snapped_road_class": "primary",
+    "snapped_road_name": "Zallaq Highway",
+    "snap_offset_m": 210.1,
+    "snap_confidence": 0.945,
+    "governorate_code": "SOUTHERN"
+  },
+  {
+    "id": "452da0c4-8c6f-5abe-b182-1961ead84f2b",
+    "station_code": "SYN-024",
+    "display_name": "Synthetic Station 24",
+    "cluster_code": "LOW_DEMAND_QUIET_AREA",
+    "longitude": 50.547225,
+    "latitude": 26.076376,
+    "gasoline_servers": 7,
+    "diesel_servers": 2,
+    "mean_gasoline_service_minutes": 7.217,
+    "mean_diesel_service_minutes": 8.51,
+    "base_arrivals_per_hour": 11.735,
+    "grade_mix": {
+      "91": 0.566,
+      "95": 0.307,
+      "DIESEL": 0.127
+    },
+    "tank_capacities_l": {
+      "91": 45000.0,
+      "95": 35000.0,
+      "DIESEL": 30000.0
+    },
+    "opening_hours": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "open": "05:00",
+      "close": "01:00",
+      "tz": "Asia/Bahrain"
+    },
+    "is_synthetic": true,
+    "snapped_longitude": 50.5464689025812,
+    "snapped_latitude": 26.07826679393172,
+    "snapped_road_segment_id": 960,
+    "snapped_road_class": "tertiary",
+    "snapped_road_name": "Avenue 92",
+    "snap_offset_m": 222.64,
+    "snap_confidence": 0.873,
+    "governorate_code": "SOUTHERN"
+  }
+]
