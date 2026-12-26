@@ -38,7 +38,7 @@ class AdvisorCompareRequest(BaseModel):
     travel_time_half_decay_minutes: float = Field(5.0, gt=0.5, le=30.0)
     urban_congestion_multiplier: float = Field(1.6, gt=0.5, le=4.0)
     outside_option_attractiveness: float = Field(0.65, ge=0.0, le=5.0)
-    margin_bhd_per_l: float = Field(0.022, ge=0.0, le=0.5)
+    margin_bhd_per_l: float = Field(0.045, ge=0.0, le=0.5)
     discount_rate: float = Field(0.08, ge=0.0, lt=0.5)
     horizon_years: int = Field(10, ge=1, le=30)
     target_max_utilization: float = Field(0.85, gt=0.4, lt=1.0)

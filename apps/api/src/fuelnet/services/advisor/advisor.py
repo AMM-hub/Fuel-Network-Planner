@@ -8,6 +8,9 @@ import numpy as np
 
 from fuelnet.services.coverage.coverage import CoverageParams, percentile_ranks
 from fuelnet.services.economics.economics import (
+    COST_ASSUMPTION_NOTES,
+    DEFAULT_CONTRIBUTION_MARGIN_BHD_PER_L,
+    DEFAULT_MARGIN_BREAKDOWN_BHD_PER_L,
     DEFAULT_OPTION_COSTS,
     EconomicsInputs,
     evaluate_investment_economics,
@@ -168,7 +171,7 @@ def compare_three_options(
     extra_tank_capacity_l_by_grade: dict[str, float] | None = None,
     candidate_gasoline_servers: int = 6,
     candidate_diesel_servers: int = 2,
-    margin_bhd_per_l: float = 0.022,
+    margin_bhd_per_l: float = DEFAULT_CONTRIBUTION_MARGIN_BHD_PER_L,
     discount_rate: float = 0.08,
     horizon_years: int = 10,
     option_costs_override: dict[str, tuple[float, float, float]] | None = None,
@@ -210,6 +213,7 @@ def compare_three_options(
         incremental_weekly_liters=0.0,
         inputs=EconomicsInputs(cap_a, opex_a, maint_a, margin_bhd_per_l, discount_rate, horizon_years),
         volume_basis_note="Operational relief intervention assumes 0 net-new market litres; evaluate via queue-relief efficiency.",
+        cost_basis_note=COST_ASSUMPTION_NOTES["OPERATIONAL_FIX"],
     )
     opt_a_eff = _queue_relief_efficiency(baseline_q, opt_a_q, cap_a)
 
@@ -247,6 +251,7 @@ def compare_three_options(
         incremental_weekly_liters=max(0.0, opt_b_huff.net_new_weekly_volume_l),
         inputs=EconomicsInputs(cap_b, opex_b, maint_b, margin_bhd_per_l, discount_rate, horizon_years),
         volume_basis_note="Modest Huff attractiveness lift from added pump bays only; tank additions increase autonomy hours, not μ.",
+        cost_basis_note=COST_ASSUMPTION_NOTES["SITE_EXPANSION"],
     )
     opt_b_eff = _queue_relief_efficiency(baseline_q, opt_b_q, cap_b)
     avg_daily_burn = max(1.0, float(target["weekly_liters_sold"]) / 7.0)
@@ -315,6 +320,7 @@ def compare_three_options(
         incremental_weekly_liters=max(0.0, opt_c_huff.net_new_weekly_volume_l),
         inputs=EconomicsInputs(cap_c, opex_c, maint_c, margin_bhd_per_l, discount_rate, horizon_years),
         volume_basis_note="STRICTLY net-new captured litres (V_net_new); cannibalized incumbent volume is excluded from NPV.",
+        cost_basis_note=COST_ASSUMPTION_NOTES["NEW_STATION"],
     )
     opt_c_eff = _queue_relief_efficiency(baseline_q, opt_c_target_q, cap_c)
 
@@ -473,6 +479,12 @@ def compare_three_options(
             "margin_bhd_per_l": margin_bhd_per_l,
             "discount_rate": discount_rate,
             "horizon_years": horizon_years,
+            "economics_basis": {
+                "margin_breakdown_bhd_per_l": DEFAULT_MARGIN_BREAKDOWN_BHD_PER_L,
+                "new_station_break_even_weekly_l": opt_c_econ.break_even_weekly_liters,
+                "cost_benchmarks_bhd": {k: {"capex": v[0], "opex": v[1], "maintenance": v[2]} for k, v in costs.items()},
+                "cost_notes": COST_ASSUMPTION_NOTES,
+            },
             "service_level_targets": {
                 "max_utilization": target_max_utilization,
                 "max_utilization_pct": max_u_pct,

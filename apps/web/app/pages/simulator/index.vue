@@ -200,6 +200,8 @@
             <dt>New Peak Util</dt><dd class="mono num"><b>{{ sim.queue_relief.new_station.peak_utilization_pct }}%</b> ({{ sim.queue_relief.new_station.queue_state }})</dd>
             <dt>New Peak Wait</dt><dd class="mono num">{{ sim.queue_relief.new_station.estimated_wait_min ?? 'null' }} min</dd>
             <dt>NPV (Net-New)</dt><dd class="mono num"><b>{{ sim.economics?.npv_bhd.toLocaleString() ?? '—' }} BHD</b></dd>
+            <dt>Break-Even (Net-New)</dt><dd class="mono num">{{ sim.economics?.break_even_weekly_liters != null ? `${Math.round(sim.economics.break_even_weekly_liters).toLocaleString()} L/wk` : '—' }}</dd>
+            <dt>Blended Margin</dt><dd class="mono num">{{ sim.economics ? `${sim.economics.contribution_margin_bhd_per_l.toFixed(3)} BHD/L` : '—' }}</dd>
             <dt>Payback</dt><dd class="mono num">{{ sim.economics?.payback_years != null ? `${sim.economics.payback_years} yrs` : 'N/A' }}</dd>
             <dt>Zoning Status</dt><dd><UiStatusBadge variant="neutral">Unverified</UiStatusBadge></dd>
           </dl>

@@ -203,6 +203,10 @@
             <dd class="mono num"><b>{{ Math.round(cmp.data.options.new_station.demand_shift.net_new_weekly_volume_l).toLocaleString() }} L/wk</b></dd>
             <dt>NPV (Net-New)</dt>
             <dd class="mono num"><b>{{ cmp.data.options.new_station.economics.npv_bhd.toLocaleString() }} BHD</b></dd>
+            <dt>Break-Even (Net-New)</dt>
+            <dd class="mono num">{{ cmp.data.options.new_station.economics.break_even_weekly_liters != null ? `${Math.round(cmp.data.options.new_station.economics.break_even_weekly_liters).toLocaleString()} L/wk` : '—' }}</dd>
+            <dt>Blended Margin</dt>
+            <dd class="mono num">{{ cmp.data.options.new_station.economics.contribution_margin_bhd_per_l.toFixed(3) }} BHD/L</dd>
             <dt>Payback (Est.)</dt>
             <dd class="mono num">{{ cmp.data.options.new_station.economics.payback_years != null ? `${cmp.data.options.new_station.economics.payback_years} yrs` : 'N/A' }}</dd>
             <dt>Depot Δ / wk</dt>
@@ -345,7 +349,7 @@ const form = reactive({
   travel_time_half_decay_minutes: 5.0,
   urban_congestion_multiplier: 1.6,
   outside_option_attractiveness: 0.65,
-  margin_bhd_per_l: 0.022,
+  margin_bhd_per_l: 0.045,
   discount_rate: 0.08,
   horizon_years: 10,
 })

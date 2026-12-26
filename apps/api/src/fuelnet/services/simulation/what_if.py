@@ -493,6 +493,10 @@ def run_what_if_simulation(
             "outside_option_attractiveness": huff_params.outside_option_attractiveness,
             "open_hours_per_day": open_hours_per_day,
             "tanker_estimation": "FAST_MARGINAL_ROUTE_ESTIMATE",
+            "economics_basis": {
+                "margin_bhd_per_l": econ_out["contribution_margin_bhd_per_l"] if econ_out else None,
+                "new_station_break_even_weekly_l": econ_out["break_even_weekly_liters"] if econ_out else None,
+            },
             "all_values_are_estimates": True,
         },
     }

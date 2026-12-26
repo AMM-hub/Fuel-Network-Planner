@@ -332,7 +332,9 @@ export interface OptionEconomics {
   npv_bhd: number
   roi_pct: number | null
   payback_years: number | null
+  break_even_weekly_liters?: number | null
   volume_basis_note: string
+  cost_basis_note?: string
 }
 
 export interface OptionQueueSummary {

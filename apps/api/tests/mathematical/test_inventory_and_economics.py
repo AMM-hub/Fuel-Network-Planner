@@ -5,7 +5,13 @@ import math
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from fuelnet.services.economics import EconomicsInputs, evaluate_investment_economics
+from fuelnet.services.economics import (
+    DEFAULT_CONTRIBUTION_MARGIN_BHD_PER_L,
+    DEFAULT_OPTION_COSTS,
+    EconomicsInputs,
+    compute_break_even_weekly_liters,
+    evaluate_investment_economics,
+)
 from fuelnet.services.forecasting import classify_tts, forecast_station_grade_inventory
 
 TZ = ZoneInfo("Asia/Bahrain")
@@ -65,3 +71,19 @@ def test_economics_npv_and_payback_exact():
     zero_res = evaluate_investment_economics(0.0, inputs)
     assert zero_res.payback_years is None
     assert zero_res.npv_bhd < 0.0
+
+    # Break-even weekly litres yields NPV ~= 0 within rounding tolerance
+    be = compute_break_even_weekly_liters(inputs)
+    assert be is not None
+    be_res = evaluate_investment_economics(be, inputs)
+    assert abs(be_res.npv_bhd) < 25.0
+
+
+def test_default_new_station_break_even_is_realistic():
+    cap, opex, maint = DEFAULT_OPTION_COSTS["NEW_STATION"]
+    inputs = EconomicsInputs(cap, opex, maint, DEFAULT_CONTRIBUTION_MARGIN_BHD_PER_L, 0.08, 10)
+    be = compute_break_even_weekly_liters(inputs)
+    assert be is not None
+    # Modular leased-land Bahrain benchmark + blended forecourt margin -> ~45,150 L/wk
+    assert 40_000.0 <= be <= 50_000.0
+    assert math.isclose(DEFAULT_CONTRIBUTION_MARGIN_BHD_PER_L, 0.045, rel_tol=1e-9)

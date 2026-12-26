@@ -105,3 +105,32 @@ def test_operational_fix_recommended_when_meeting_sla():
     )
     assert res["options"]["operational_fix"]["meets_service_target"] is True
     assert res["recommended_option"] == "OPERATIONAL_FIX"
+
+
+def test_new_station_wins_in_underserved_greenfield_corridor():
+    # Remote high-demand corridor (far from incumbents -> minimal cannibalization, >55k net-new L/wk).
+    # Two healthy incumbents serve cell 0 & 1; cell 2 is a dense greenfield district 35 min away.
+    stations = [
+        _make_station("SYN-001", gas_servers=6, diesel_servers=2, gas_svc_min=7.5, peak_91=14.0, peak_95=9.0, weekly_l=70_000.0),
+        _make_station("SYN-002", gas_servers=6, diesel_servers=2, gas_svc_min=7.5, peak_91=14.0, peak_95=9.0, weekly_l=70_000.0),
+    ]
+    res = compare_three_options(
+        target_idx=0,
+        station_records=stations,
+        demand_indices=np.array([0.8, 0.8, 1.0]),
+        baseline_t_mat=np.array([[2.0, 8.0, 35.0], [8.0, 2.0, 35.0]]),
+        candidate_t_vec=np.array([35.0, 35.0, 1.0]),
+        candidate_site_meta={"source_cell_code": "GREENFIELD-01", "road_class": "primary"},
+        huff_params=HuffParams(outside_option_attractiveness=0.80, travel_time_half_decay_minutes=5.0),
+        candidate_gasoline_servers=8,
+        candidate_diesel_servers=2,
+    )
+    opt_c = res["options"]["new_station"]
+    econ = opt_c["economics"]
+    assert opt_c["demand_shift"]["conservation_check"] == "PASS"
+    assert opt_c["demand_shift"]["net_new_weekly_volume_l"] > 55_000.0
+    assert econ["break_even_weekly_liters"] < 50_000.0
+    assert econ["npv_bhd"] > 0.0
+    assert econ["payback_years"] is not None and econ["payback_years"] < 6.0
+    assert opt_c["sensitivity"]["decision_confidence"] in ("HIGH", "MEDIUM")
+    assert res["recommended_option"] == "NEW_STATION"

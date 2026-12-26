@@ -87,9 +87,13 @@ def test_advisor_alternatives_and_compare_consistency(api_client):
     assert cb["meta"]["estimate"] is True
     opts = cb["data"]["options"]
     assert opts["new_station"]["demand_shift"]["conservation_check"] == "PASS"
+    assert opts["operational_fix"]["meets_service_target"] is False
+    assert opts["site_expansion"]["meets_service_target"] is True
+    assert cb["data"]["recommended_option"] == "SITE_EXPANSION"
     assert opts["operational_fix"]["queue_relief_efficiency"]["util_drop_pct_per_100k_bhd"] is not None
     assert opts["site_expansion"]["queue_relief_efficiency"]["util_drop_pct_per_100k_bhd"] is not None
     assert opts["new_station"]["economics"]["estimate"] is True
+    assert opts["new_station"]["economics"]["break_even_weekly_liters"] < 60_000.0
     assert opts["new_station"]["economics"]["incremental_weekly_liters"] == opts["new_station"]["demand_shift"]["net_new_weekly_volume_l"]
 
 
